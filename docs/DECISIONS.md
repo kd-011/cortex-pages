@@ -1,0 +1,11 @@
+# Cortex pages: decisions
+
+One bullet per decision, newest first. Entries are records: supersede, never delete.
+
+- 2026-12-29: A fork is checked under `pull_request_target`, from main's workflow and code, with its files only read. Why: `pull_request` takes the workflow from the proposed merge, so a fork could replace its own check.
+- 2026-12-29: The sample page and setup are test data, not published pages. Why: everything in `pages/` is offered to every Cortex.
+- 2026-12-29: Category sits in `listing.json`, not `page.json`. Why: Cortex refuses a page file with a key its format lacks.
+- 2026-12-29: Previews must be plain PNGs with no extra chunks. Why: text and EXIF chunks can carry personal details that nothing would scan.
+- 2026-12-29: A fork is checked by the base branch's code under `pull_request`, not `pull_request_target`. Why: read-only and no secrets matter more than a tamper-proof tick, and every page is reviewed anyway. Superseded 2026-12-29: see above.
+- 2026-12-29: A published id is only removed through `retired.json` and is never reused. Why: a new author could otherwise ship an "update" to everyone who added the old one.
+- 2026-12-29: The validator is copied, not fetched. Why: Cortex's repo is not public, so a public workflow cannot read it; the drift check runs where both are cloned.

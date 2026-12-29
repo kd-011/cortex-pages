@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "docs": {
+    "cortex-pages-agents": {
+      "claims": {
+        "2416dd217713": {
+          "text": "Test: `node --test test/*.test.mjs`, always with the path.",
+          "line": 19,
+          "specs": [
+            "package.json#scripts.test"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "package.json#scripts.test": {
+              "path": "package.json",
+              "blob": "90f0a136337e7be5f72e24479012a3a6e278c58b",
+              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85",
+              "jsonKey": {
+                "key": "scripts.test",
+                "hash": "718d1ec627682e885f999d73ced06047bf3f48b3",
+                "value": "\"node --test test/*.test.mjs\""
+              }
+            }
+          }
+        },
+        "e4cbc656ba6d": {
+          "text": "Check the library: `node scripts/check.mjs`, with `--base <checkout of main>` to test the change rules.",
+          "line": 20,
+          "specs": [
+            "scripts/check.mjs:1-5"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "range": {
+                "start": 1,
+                "end": 5,
+                "hash": "574c13c226042a655820426807c837a02013e93b"
+              }
+            }
+          }
+        },
+        "fc19aaa75633": {
+          "text": "Rebuild the index after any folder change: `node scripts/build-index.mjs`.",
+          "line": 21,
+          "specs": [
+            "scripts/build-index.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "a20b3f924d50": {
+          "text": "Compare the validator with Cortex's: `node scripts/check-validator.mjs <cortex folder>`.",
+          "line": 22,
+          "specs": [
+            "scripts/check-validator.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check-validator.mjs": {
+              "path": "scripts/check-validator.mjs",
+              "blob": "1d9cfb1f5547e2ff22d5d3aa7c1bd55eedf6a6d0",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "75635f151ed2": {
+          "text": "There is nothing to install, build or deploy.",
+          "line": 23,
+          "specs": [
+            "package.json"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "package.json": {
+              "path": "package.json",
+              "blob": "90f0a136337e7be5f72e24479012a3a6e278c58b",
+              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85"
+            }
+          }
+        },
+        "5b2ee0539bbc": {
+          "text": "Plain JavaScript modules with Node's own library only, no dependencies.",
+          "line": 27,
+          "specs": [
+            "package.json"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "package.json": {
+              "path": "package.json",
+              "blob": "90f0a136337e7be5f72e24479012a3a6e278c58b",
+              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85"
+            }
+          }
+        },
+        "942de038ec22": {
+          "text": "Never edit `lib/pageFile.mjs` or `lib/pageFile.d.mts` here: change them in Cortex and copy them over. Library-only rules go in `lib/library.mjs`.",
+          "line": 28,
+          "specs": [
+            "scripts/check-validator.mjs",
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check-validator.mjs": {
+              "path": "scripts/check-validator.mjs",
+              "blob": "1d9cfb1f5547e2ff22d5d3aa7c1bd55eedf6a6d0",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "5e2648008920": {
+          "text": "An error names the file and the rule, never a secret it found.",
+          "line": 29,
+          "specs": [
+            "lib/library.mjs:1-7",
+            "test/library.test.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "range": {
+                "start": 1,
+                "end": 7,
+                "hash": "dbe814fd0ac3e17f5b49e8b43dc7831596119e62"
+              }
+            },
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "6565bff38e2f": {
+          "text": "A new rule gets a bad example in the tests that fails only because of it.",
+          "line": 30,
+          "specs": [
+            "test/library.test.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "10e9e1ff0a76": {
+          "text": "Never add a `pull_request` trigger or run anything from a fork's tree: `pull_request_target` carries the repo's own token and cache.",
+          "line": 34,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "b5f28c905a6d": {
+          "text": "A file with a finding is not checked further, because the validator's messages quote values.",
+          "line": 35,
+          "specs": [
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "9a6d6a5af942": {
+          "text": "Test secrets are joined at run time, so no secret-shaped string is committed.",
+          "line": 36,
+          "specs": [
+            "test/library.test.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "48dd4bc8a47b": {
+          "text": "Changing anything in a folder makes `index.json` stale and needs a higher version.",
+          "line": 37,
+          "specs": [
+            "scripts/check.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "19ee024bb9f3": {
+          "text": "A tightened rule, or a newer copy of the validator, can fail pages already published: every folder is checked each time.",
+          "line": 38,
+          "specs": [
+            "scripts/check.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "f7e3b626a918": {
+          "text": "`test/samples/` is a library of its own with its own `index.json`. Rebuild it with `--root test/samples`.",
+          "line": 39,
+          "specs": [
+            "test/library.test.mjs",
+            "scripts/build-index.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            },
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        }
+      },
+      "pinnedAt": "2026-12-29T14:52:55.651Z",
+      "head": "b55141072313a2b186032e67025fbd2c549a3cc9"
+    },
+    "cortex-pages-architecture": {
+      "claims": {
+        "ee7f621b2cfe": {
+          "text": "`lib/pageFile.mjs`: Cortex's check of a page file, copied unchanged. Types beside it in `pageFile.d.mts`.",
+          "line": 15,
+          "specs": [
+            "lib/pageFile.mjs:1-7"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/pageFile.mjs": {
+              "path": "lib/pageFile.mjs",
+              "blob": "587120076ce11028460c1119e988e4d7cfdfb354",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "range": {
+                "start": 1,
+                "end": 7,
+                "hash": "51838a61bc4f5de49b04b4f957b8310ea8be7758"
+              }
+            }
+          }
+        },
+        "8d1672def0eb": {
+          "text": "`lib/library.mjs`: checks one page or setup folder and writes the index text. Pure: files arrive in memory.",
+          "line": 16,
+          "specs": [
+            "lib/library.mjs:1-7"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "range": {
+                "start": 1,
+                "end": 7,
+                "hash": "dbe814fd0ac3e17f5b49e8b43dc7831596119e62"
+              }
+            }
+          }
+        },
+        "a3dd6fab2148": {
+          "text": "`scripts/tree.mjs`: reads a checkout off disk without following links.",
+          "line": 17,
+          "specs": [
+            "scripts/tree.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/tree.mjs": {
+              "path": "scripts/tree.mjs",
+              "blob": "1fe39c1d714299b9843682e3c38091382cf062d1",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "1bc44b73c4c6": {
+          "text": "`scripts/check.mjs`: every check, including the ones that compare with a base checkout.",
+          "line": 18,
+          "specs": [
+            "scripts/check.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "5401923c5387": {
+          "text": "`scripts/build-index.mjs`: writes `index.json`.",
+          "line": 19,
+          "specs": [
+            "scripts/build-index.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "68e81dc2ae9a": {
+          "text": "`scripts/check-validator.mjs`: says whether the copied validator still matches Cortex's.",
+          "line": 20,
+          "specs": [
+            "scripts/check-validator.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check-validator.mjs": {
+              "path": "scripts/check-validator.mjs",
+              "blob": "1d9cfb1f5547e2ff22d5d3aa7c1bd55eedf6a6d0",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "e7d067592f47": {
+          "text": "`.github/workflows/checks.yml`: runs the checks on forks' pull requests and on pushes to this repo.",
+          "line": 21,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "a1040f703aa6": {
+          "text": "A contributor adds or changes a folder and rebuilds the index.",
+          "line": 25,
+          "specs": [
+            "scripts/build-index.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "711f24dba460": {
+          "text": "For a fork, `pull_request_target` runs main's workflow. It fetches the pull request with git, writes the merged tree out as files and runs main's checker ove...",
+          "line": 26,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "80911ce0ae82": {
+          "text": "A reader takes `index.json`, fetches the files an entry lists, compares the hash and runs its own `validatePage` on `page.json`.",
+          "line": 27,
+          "specs": [
+            "lib/library.mjs",
+            "lib/pageFile.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "lib/pageFile.mjs": {
+              "path": "lib/pageFile.mjs",
+              "blob": "587120076ce11028460c1119e988e4d7cfdfb354",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "8dbdd1e2fab0": {
+          "text": "`validateFolder({ kind, id, files })` takes every entry of a folder as `{ path, bytes, link?, folder? }` and answers `{ ok, entry }` or `{ ok: false, errors ...",
+          "line": 29,
+          "specs": [
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "8bdf080af5e0": {
+          "text": "Pages live in `pages/<id>/` and starter setups in `setups/<id>/`.",
+          "line": 33,
+          "specs": [
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "2a09bea3b295": {
+          "text": "`index.json` is `{ format, pages, setups }`. It is generated, sorted by id and holds no timestamp, so a stale one differs.",
+          "line": 34,
+          "specs": [
+            "lib/library.mjs",
+            "scripts/check.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "b5d7571068bd": {
+          "text": "A page entry is `id`, `path`, `name`, `icon`, `summary`, `category`, `kind` (`described`), `author`, `version`, `change`, `access`, `hash`, `files`. A setup ...",
+          "line": 35,
+          "specs": [
+            "lib/library.mjs",
+            "test/samples/index.json"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "test/samples/index.json": {
+              "path": "test/samples/index.json",
+              "blob": "d8e6b92e26eb993fcba7c8489f691e65547aae17",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "f0362bf1cd26": {
+          "text": "`access` is `reads`, `hosts`, `sends` and `actions`, derived from the page file, not claimed by its author.",
+          "line": 36,
+          "specs": [
+            "lib/pageFile.mjs",
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/pageFile.mjs": {
+              "path": "lib/pageFile.mjs",
+              "blob": "587120076ce11028460c1119e988e4d7cfdfb354",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "2840f805199c": {
+          "text": "`hash` is sha256 over each file's path, length and bytes in path order: for each, `path`, a zero byte, the length, a zero byte, then the bytes. Line endings ...",
+          "line": 37,
+          "specs": [
+            "lib/library.mjs",
+            ".gitattributes"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            ".gitattributes": {
+              "path": ".gitattributes",
+              "blob": "d0d6371de329ffb232ba2fb9b79732165a702be7",
+              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85"
+            }
+          }
+        },
+        "84edeee486fb": {
+          "text": "`retired.json` lists withdrawn ids. It only grows.",
+          "line": 38,
+          "specs": [
+            "scripts/check.mjs",
+            "retired.json"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "retired.json": {
+              "path": "retired.json",
+              "blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "627c94156fbc": {
+          "text": "`test/samples/` is a second library root holding the sample page and setup.",
+          "line": 39,
+          "specs": [
+            "test/library.test.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "aab1f7261adf": {
+          "text": "Publishing is a merged pull request. The workflow has read-only permission and uses no secrets.",
+          "line": 43,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "c68fac7c47b6": {
+          "text": "The workflow that checks a fork comes from main, not from the pull request, and nothing from the fork is run. There is no `pull_request` trigger.",
+          "line": 45,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "9990f3646b5f": {
+          "text": "A workflow file a fork adds itself is outside this repo's control: GitHub's approval setting for outside contributors is what holds it back.",
+          "line": 47,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "924cd789cec0": {
+          "text": "GitHub and GitHub Actions. The checks make no network call, so they do not prove a declared host exists or answers.",
+          "line": 51,
+          "specs": [
+            ".github/workflows/checks.yml",
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            },
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        }
+      },
+      "pinnedAt": "2026-12-29T14:52:55.709Z",
+      "head": "b55141072313a2b186032e67025fbd2c549a3cc9"
+    },
+    "cortex-pages-prd": {
+      "claims": {
+        "12dfbf4bcfa3": {
+          "text": "**[shipped]** One folder per page: the page file, its category, invented sample data and two previews.",
+          "line": 21,
+          "specs": [
+            "lib/library.mjs",
+            "README.md"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "README.md": {
+              "path": "README.md",
+              "blob": "8e5a5f9597448be754c36289ebfc097893498ecc",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "33c68f502488": {
+          "text": "**[shipped]** Starter setups, one folder each, naming pages and carrying no data.",
+          "line": 22,
+          "specs": [
+            "lib/library.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "6af47f63fcb9": {
+          "text": "**[shipped]** `index.json` lists each page's name, summary, category, kind, version, change note, the data, hosts and actions it uses, and a content hash.",
+          "line": 23,
+          "specs": [
+            "lib/library.mjs",
+            "index.json"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "index.json": {
+              "path": "index.json",
+              "blob": "18cbe2c369be8da46be475776bb5fb36d9004e56",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "7454d11cef27": {
+          "text": "**[shipped]** Checks refuse undeclared hosts, changed ids, versions that did not go up, stray or oversized files, likely secrets and personal details.",
+          "line": 24,
+          "specs": [
+            "lib/library.mjs",
+            "scripts/check.mjs"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            },
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        },
+        "f27827f876f1": {
+          "text": "**[shipped]** Pull requests from forks are checked with read-only permission, no secrets and none of their code run.",
+          "line": 25,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
+              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+            }
+          }
+        },
+        "e58ef2d1f5cd": {
+          "text": "**[shipped]** A sample page and setup to copy, kept as test data and not published.",
+          "line": 26,
+          "specs": [
+            "test/samples/index.json"
+          ],
+          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "files": {
+            "test/samples/index.json": {
+              "path": "test/samples/index.json",
+              "blob": "d8e6b92e26eb993fcba7c8489f691e65547aae17",
+              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+            }
+          }
+        }
+      },
+      "pinnedAt": "2026-12-29T14:52:55.724Z",
+      "head": "b55141072313a2b186032e67025fbd2c549a3cc9"
+    }
+  }
+}

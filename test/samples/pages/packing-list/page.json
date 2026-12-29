@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "packing-list",
+  "name": "Packing list",
+  "icon": "check",
+  "version": "1.0.0",
+  "author": "you",
+  "change": "First version",
+  "description": "Things to pack, ticked off as they go in the bag.",
+  "fields": [
+    { "id": "item", "label": "Item", "type": "text", "required": true },
+    { "id": "packed", "label": "Packed", "type": "boolean" }
+  ],
+  "sources": [{ "id": "items", "kind": "entries" }],
+  "actions": [{ "id": "remove", "label": "Remove", "kind": "delete" }],
+  "blocks": [
+    { "type": "form", "fields": ["item"], "submit": "Add" },
+    { "type": "checklist", "source": "items", "title": "item", "done": "packed", "actions": ["remove"] }
+  ]
+}

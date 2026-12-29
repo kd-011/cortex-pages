@@ -1,0 +1,11 @@
+{
+  "name": "cortex-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "index": "node scripts/build-index.mjs",
+    "check:validator": "node scripts/check-validator.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "travel",
+  "name": "Travel",
+  "summary": "The pages for getting out the door.",
+  "author": "you",
+  "version": "1.0.0",
+  "change": "First version",
+  "pages": ["packing-list"]
+}
