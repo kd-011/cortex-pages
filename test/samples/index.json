@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "pages": [
+    {
+      "id": "packing-list",
+      "path": "pages/packing-list",
+      "name": "Packing list",
+      "icon": "check",
+      "summary": "Things to pack, ticked off as they go in the bag.",
+      "category": "daily",
+      "kind": "described",
+      "author": "you",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:137017cfcd045c9aa4049b16951e0228fc20d30f30a41a71e0a6992914167033",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    }
+  ],
+  "setups": [
+    {
+      "id": "travel",
+      "path": "setups/travel",
+      "name": "Travel",
+      "summary": "The pages for getting out the door.",
+      "author": "you",
+      "version": "1.0.0",
+      "change": "First version",
+      "pages": [
+        "packing-list"
+      ],
+      "hash": "sha256:5d9da55576963f03043d582b44c2a15cea9cc6cfe0eb5bff0391346acb786332",
+      "files": [
+        "setup.json"
+      ]
+    }
+  ]
+}

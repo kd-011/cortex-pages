@@ -290,7 +290,7 @@ describe('the whole library', () => {
     assert.match(out, /link\.json: is a link/);
     assert.match(out, /pages\/linked: is a link/);
     assert.match(out, /pages\/loose\.json: not inside a folder of its own/);
-    assert.match(out, /packing-list\/empty: not part of a page/);
+    assert.match(out, /pages\/packing-list: empty: not part of a page/);
     rmSync(join(head, 'pages'), { recursive: true });
     symlinkSync(join(SAMPLES, 'pages'), join(head, 'pages'));
     assert.match(checkTree(head).out, /pages: is a link/);
@@ -326,6 +326,8 @@ describe('the whole library', () => {
   test('a file name cannot speak to GitHub', () => {
     const head = copy();
     put(head, `${PAGE}/a\n::stop-commands::x`, 'x\n');
+    // A loose entry: check.mjs prints this one itself, without the validator having cleaned it.
+    put(head, 'pages/b\n::add-mask::x', 'x\n');
     const { out } = checkTree(head);
     assert.ok(!out.split('\n').some((line) => line.startsWith('::')), out);
   });
