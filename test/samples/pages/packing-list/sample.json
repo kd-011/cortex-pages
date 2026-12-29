@@ -1,0 +1,11 @@
+{
+  "invented": true,
+  "sources": {
+    "items": [
+      { "item": "Passport", "packed": true },
+      { "item": "Phone charger", "packed": true },
+      { "item": "Rain jacket", "packed": false },
+      { "item": "Walking shoes", "packed": false }
+    ]
+  }
+}

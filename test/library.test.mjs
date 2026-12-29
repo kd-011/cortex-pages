@@ -1,0 +1,373 @@
+/**
+ * Acceptance tests for the page library: the folder checks, the index, the change rules, the
+ * validator copy and the workflow. Fake secrets are joined at run time so none is ever committed.
+ */
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'; // prettier-ignore
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { after, describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { hashFiles, indexText, validateFolder } from '../lib/library.mjs';
+import { readLibrary } from '../scripts/tree.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SAMPLES = join(ROOT, 'test/samples');
+const PAGE = 'pages/packing-list';
+
+const file = (path, text) => ({ path, bytes: Buffer.from(text) });
+const json = (path, value) => file(path, `${JSON.stringify(value, null, 2)}\n`);
+const sampleText = (name) => readFileSync(join(SAMPLES, PAGE, name));
+const read = (name) => JSON.parse(sampleText(name).toString('utf8'));
+const png = (name) => ({ path: name, bytes: sampleText(name) });
+
+/** The sample page's files, with any part replaced. */
+function page({ card = {}, listing, sample } = {}) {
+  return [
+    json('page.json', { ...read('page.json'), ...card }),
+    json('listing.json', listing ?? read('listing.json')),
+    json('sample.json', sample ?? read('sample.json')),
+    png('preview-phone.png'),
+    png('preview-desktop.png'),
+  ];
+}
+const without = (files, path) => files.filter((f) => f.path !== path);
+const swap = (files, next) => [...without(files, next.path), next];
+const check = (files, id = 'packing-list', kind = 'pages') => validateFolder({ kind, id, files });
+const errorsOf = (files, id, kind) => {
+  const out = check(files, id, kind);
+  assert.equal(out.ok, false, 'expected the folder to be refused');
+  return out.errors.join('\n');
+};
+const setupCard = (extra = {}) => ({
+  ...JSON.parse(readFileSync(join(SAMPLES, 'setups/travel/setup.json'), 'utf8')),
+  ...extra,
+});
+const setupErrors = (extra) => errorsOf([json('setup.json', setupCard(extra))], 'travel', 'setups');
+
+/** A page that reads one public address, for the host and sample rules. */
+const remote = (over = {}) => ({
+  hosts: ['api.example.com'],
+  fields: undefined,
+  actions: undefined,
+  sources: [{ id: 'now', kind: 'http', url: 'https://api.example.com/v1', rows: 'days' }],
+  blocks: [{ type: 'cards', source: 'now', title: 'day', image: 'art' }],
+  ...over,
+});
+const remoteSample = (rows = [{ day: 'Monday' }]) => ({ invented: true, sources: { now: rows } });
+
+/** A PNG with one extra chunk before the end, to show metadata is refused. */
+function withChunk(bytes, type, data) {
+  const chunk = Buffer.concat([Buffer.alloc(4), Buffer.from(type), Buffer.from(data), Buffer.alloc(4)]); // prettier-ignore
+  chunk.writeUInt32BE(Buffer.byteLength(data), 0);
+  return Buffer.concat([bytes.subarray(0, -12), chunk, bytes.subarray(-12)]);
+}
+
+describe('a folder', () => {
+  test('the sample page passes, and its entry says what it uses', () => {
+    const out = check(page());
+    assert.deepEqual(out.ok ? [] : out.errors, []);
+    assert.deepEqual(Object.keys(out.entry), ['id', 'path', 'name', 'icon', 'summary', 'category', 'kind', 'author', 'version', 'change', 'access', 'hash', 'files']); // prettier-ignore
+    assert.equal(out.entry.summary, read('page.json').description);
+    assert.equal(out.entry.category, 'daily');
+    assert.equal(out.entry.kind, 'described');
+    assert.deepEqual(out.entry.access, { reads: [], hosts: [], sends: [], actions: [] });
+    assert.match(out.entry.hash, /^sha256:[0-9a-f]{64}$/);
+  });
+
+  test('the entry lists the data, hosts and typed values a page uses', () => {
+    const card = remote({
+      settings: [{ id: 'town', label: 'Town', type: 'text', sendsTo: 'api.example.com' }],
+      sources: [
+        { id: 'now', kind: 'http', url: 'https://api.example.com/v1?q={town}' },
+        { id: 'jobs', kind: 'cortex', query: 'jobs' },
+      ],
+    });
+    const out = check(page({ card, sample: { invented: true, sources: { now: [], jobs: [] } } }));
+    assert.deepEqual(out.errors ?? [], []);
+    assert.deepEqual(out.entry.access, { reads: ['cortex:jobs'], hosts: ['api.example.com'], sends: ['town@api.example.com'], actions: [] }); // prettier-ignore
+  });
+
+  test('the sample setup passes', () => {
+    const out = check([json('setup.json', setupCard())], 'travel', 'setups');
+    assert.deepEqual(out.ok ? [] : out.errors, []);
+    assert.deepEqual(out.entry.pages, ['packing-list']);
+    assert.equal(out.entry.path, 'setups/travel');
+  });
+
+  test('the hash follows the content, not the order files are read in', () => {
+    const files = page();
+    assert.equal(hashFiles(files), hashFiles([...files].reverse()));
+    assert.notEqual(hashFiles(files), hashFiles(page({ card: { change: 'Other' } })));
+    assert.ok(indexText([check(files).entry]).endsWith('\n'));
+  });
+});
+
+// Joined here so the source holds no secret-shaped string.
+const token = 'gh' + 'p_' + 'A1b2'.repeat(9);
+const email = ['jane.doe', 'somecompany.com.au'].join('@');
+const escapedEmail = email.replace('@', '\\u0040');
+const home = ['', 'home', 'jsmith', 'notes'].join('/');
+const lan = ['192', '168', '4', '20'].join('.');
+
+const sample = (rows, extra = {}) => ({ invented: true, sources: { items: rows }, ...extra });
+const say = (text) => ({ blocks: [{ type: 'text', text }] });
+
+/** [what is wrong, files, the reason it must give] */
+const BAD = [
+  ['an undeclared host', page({ card: remote({ hosts: ['api.other.com'] }), sample: remoteSample() }), /api\.example\.com is not in hosts/], // prettier-ignore
+  ['a value sent to an undeclared host', page({ card: { settings: [{ id: 'town', label: 'Town', type: 'text', sendsTo: 'api.example.com' }] } }), /sendsTo.*not in hosts/], // prettier-ignore
+  ['a key the format does not have', page({ card: { script: 'x' } }), /script: not part of the format/], // prettier-ignore
+  ['an id that is not the folder', page({ card: { id: 'other' } }), /id: must be the folder name/],
+  ['no description', page({ card: { description: undefined } }), /description: a library page needs one/], // prettier-ignore
+  ['a missing page.json', without(page(), 'page.json'), /page\.json: missing/],
+  ['a missing sample', without(page(), 'sample.json'), /sample\.json: missing/],
+  ['a missing preview', without(page(), 'preview-phone.png'), /preview-phone\.png: missing/],
+  ['a file a page does not hold', [...page(), file('run.js', 'x\n')], /run\.js: not part of a page/],
+  ['a file in a folder of its own', [...page(), file('extra/a.json', '{}\n')], /extra\/a\.json: not part of a page/], // prettier-ignore
+  ['a symlink', swap(page(), { path: 'sample.json', bytes: Buffer.alloc(0), link: true }), /sample\.json: is a link/], // prettier-ignore
+  ['an oversized page file', swap(page(), file('page.json', `${sampleText('page.json')}${' '.repeat(97 * 1024)}`)), /page\.json: over 96 KB/], // prettier-ignore
+  ['an oversized sample', page({ sample: sample(Array(200).fill({ item: 'a '.repeat(240) })) }), /sample\.json: over 64 KB/], // prettier-ignore
+  ['an oversized preview', swap(page(), { path: 'preview-phone.png', bytes: Buffer.alloc(513 * 1024) }), /preview-phone\.png: over 512 KB/], // prettier-ignore
+  ['a preview that is not a PNG', swap(page(), file('preview-phone.png', 'hello')), /preview-phone\.png: not a PNG/], // prettier-ignore
+  ['a preview of the wrong size', swap(page(), { ...png('preview-desktop.png'), path: 'preview-phone.png' }), /must be 390x844/], // prettier-ignore
+  ['a preview carrying text', swap(page(), { path: 'preview-phone.png', bytes: withChunk(sampleText('preview-phone.png'), 'tEXt', `Author\0${email}`) }), /preview-phone\.png: carries metadata/], // prettier-ignore
+  ['bytes after a preview ends', swap(page(), { path: 'preview-phone.png', bytes: Buffer.concat([sampleText('preview-phone.png'), Buffer.from(token)]) }), /preview-phone\.png: not a PNG/], // prettier-ignore
+  ['a GitHub token', page({ card: say(`use ${token}`) }), /page\.json: looks like a secret.*line \d/], // prettier-ignore
+  ['an email address', page({ sample: sample([{ item: email }]) }), /sample\.json: holds an email address/], // prettier-ignore
+  ['an email hidden by an escape', swap(page(), file('sample.json', `{"invented":true,"sources":{"items":[{"item":"${escapedEmail}"}]}}`)), /sample\.json: holds an email address/], // prettier-ignore
+  ['a home path', page({ card: say(home) }), /holds a home path/],
+  ['a private address', page({ card: say(`ask ${lan}`) }), /holds a private address/],
+  ['invisible characters', page({ card: say('hi\u202ethere') }), /invisible/],
+  ['a broken JSON file', swap(page(), file('listing.json', '{')), /listing\.json: not valid JSON/],
+  ['no category', page({ listing: {} }), /category:/],
+  ['an unknown listing field', page({ listing: { category: 'daily', rating: 5 } }), /rating: not part of the format/], // prettier-ignore
+  ['sample data not marked invented', page({ sample: { sources: { items: [] } } }), /invented: must be true/], // prettier-ignore
+  ['sample data for a source the page lacks', page({ sample: sample([], { sources: { items: [], other: [] } }) }), /sources\.other: the page has no such source/], // prettier-ignore
+  ['a source with no sample', page({ sample: { invented: true, sources: {} } }), /sources\.items: missing/], // prettier-ignore
+  ['a sample field the page lacks', page({ sample: sample([{ item: 'a', colour: 'red' }]) }), /colour: no such field/], // prettier-ignore
+  ['a sample value of the wrong type', page({ sample: sample([{ item: 'a', packed: 'yes' }]) }), /packed: must be true or false/], // prettier-ignore
+  ['a sample row missing a required field', page({ sample: sample([{ packed: true }]) }), /item: is required/], // prettier-ignore
+  ['a sample setting the page lacks', page({ sample: sample([], { settings: { town: 'Oslo' } }) }), /settings\.town: the page has no such setting/], // prettier-ignore
+  ['a sample picture that is an address', page({ card: remote(), sample: remoteSample([{ day: 'a', art: 'https://img.example.net/a.png' }]) }), /art: a sample picture is held as data/], // prettier-ignore
+];
+
+describe('bad examples each fail for their own reason', () => {
+  for (const [what, files, reason] of BAD)
+    test(what, () => assert.match(errorsOf(files), reason));
+
+  test('a bad setup', () => {
+    assert.match(setupErrors({ id: 'other' }), /id: must be the folder name/);
+    assert.match(setupErrors({ entries: [] }), /entries: not part of the format/);
+    assert.match(setupErrors({ pages: [] }), /pages:/);
+    assert.match(setupErrors({ pages: ['../x'] }), /pages:/);
+    assert.match(setupErrors({ version: '2' }), /version:/);
+    assert.match(setupErrors({ summary: email }), /holds an email address/);
+  });
+
+  test('errors never repeat what was found', () => {
+    const out = [
+      errorsOf(page({ card: say(`${token} ${email}`) })),
+      errorsOf(swap(page(), file('page.json', `{"k": "${token}`))),
+      errorsOf(page({ card: { [token]: 1 } })),
+      errorsOf(page({ card: { version: token } })),
+      errorsOf([...page(), file(`${token}.md`, 'x\n')]),
+    ].join('\n');
+    assert.ok(!out.includes(token.slice(0, 12)), out);
+    assert.ok(!out.includes(email), out);
+  });
+
+  test('ordinary text is not taken for a secret or an address', () => {
+    const text = 'Mail someone@example.com. Runs on http://localhost:3000. Token: <your-token>.';
+    assert.deepEqual(check(page({ card: say(text) })).errors ?? [], []);
+  });
+
+  test('it never throws, whatever it is given', () => {
+    for (const bad of ['null', '[]', '1', '"x"', '{"blocks":[null]}', '{"sources":{}}'])
+      for (const name of ['page.json', 'listing.json', 'sample.json'])
+        assert.equal(check(swap(page(), file(name, bad))).ok, false, `${name} ${bad}`);
+  });
+});
+
+const temps = [];
+after(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
+const temp = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cortex-pages-'));
+  temps.push(dir);
+  return dir;
+};
+/** A library holding the sample page and setup, to change. */
+function copy() {
+  const dir = temp();
+  cpSync(SAMPLES, dir, { recursive: true });
+  return dir;
+}
+const put = (root, path, text) => {
+  mkdirSync(dirname(join(root, path)), { recursive: true });
+  writeFileSync(join(root, path), text);
+};
+const edit = (root, path, change) =>
+  writeFileSync(join(root, path), change(readFileSync(join(root, path), 'utf8')));
+const run = (script, ...args) => {
+  try {
+    return { ok: true, out: execFileSync(process.execPath, [join(ROOT, 'scripts', script), ...args], { encoding: 'utf8', stdio: 'pipe' }) }; // prettier-ignore
+  } catch (err) {
+    return { ok: false, status: err.status, out: `${err.stdout}${err.stderr}` };
+  }
+};
+const build = (root) => run('build-index.mjs', '--root', root);
+const checkTree = (root, base, ...more) =>
+  run('check.mjs', '--root', root, ...(base ? ['--base', base] : []), ...more);
+const touch = (root) => edit(root, `${PAGE}/page.json`, (t) => t.replace('in the bag', 'in a bag'));
+const bump = (root, version) =>
+  edit(root, `${PAGE}/page.json`, (t) => t.replace(/"version": "[^"]+"/, `"version": "${version}"`)); // prettier-ignore
+
+describe('the whole library', () => {
+  test('passes as committed, and so do the samples, each with a current index', () => {
+    for (const root of [ROOT, SAMPLES]) {
+      const out = checkTree(root);
+      assert.ok(out.ok, out.out);
+    }
+    assert.equal(readLibrary(SAMPLES).folders.length, 2);
+  });
+
+  test('fails when the index is stale, and passes once rebuilt', () => {
+    const head = copy();
+    touch(head);
+    assert.match(checkTree(head).out, /index\.json: stale/);
+    assert.ok(build(head).ok);
+    assert.ok(checkTree(head).ok);
+    rmSync(join(head, 'index.json'));
+    assert.match(checkTree(head).out, /index\.json: stale/);
+  });
+
+  test('a changed page needs a higher version', () => {
+    const head = copy();
+    touch(head);
+    build(head);
+    assert.match(checkTree(head, SAMPLES).out, /pages\/packing-list: changed without a higher version/); // prettier-ignore
+    bump(head, '0.9.0');
+    build(head);
+    assert.match(checkTree(head, SAMPLES).out, /changed without a higher version/);
+    bump(head, '1.0.10');
+    build(head);
+    const out = checkTree(head, SAMPLES);
+    assert.ok(out.ok, out.out);
+  });
+
+  test('an id cannot change or vanish, unless retired, and never comes back', () => {
+    const head = copy();
+    cpSync(join(head, PAGE), join(head, 'pages/bags'), { recursive: true });
+    rmSync(join(head, PAGE), { recursive: true });
+    edit(head, 'pages/bags/page.json', (t) => t.replace('"packing-list"', '"bags"'));
+    edit(head, 'setups/travel/setup.json', (t) => t.replace('"packing-list"', '"bags"').replace('1.0.0', '1.0.1')); // prettier-ignore
+    build(head);
+    assert.match(checkTree(head, SAMPLES).out, /pages\/packing-list: a published id cannot change/);
+    put(head, 'retired.json', `["${PAGE}"]\n`);
+    const retired = checkTree(head, SAMPLES);
+    assert.ok(retired.ok, retired.out);
+    const back = copy();
+    assert.match(checkTree(back, head).out, /retired\.json: an id stays retired/);
+    put(back, 'retired.json', `["${PAGE}"]\n`);
+    assert.match(checkTree(back).out, /pages\/packing-list: this id is retired/);
+  });
+
+  test('a setup may only name pages the library has', () => {
+    const head = copy();
+    edit(head, 'setups/travel/setup.json', (t) => t.replace('"packing-list"', '"nowhere"'));
+    build(head);
+    assert.match(checkTree(head).out, /setups\/travel: names a page the library does not have/);
+  });
+
+  test('links and stray files are refused', () => {
+    const head = copy();
+    symlinkSync('/etc/hostname', join(head, `${PAGE}/link.json`));
+    symlinkSync(join(SAMPLES, PAGE), join(head, 'pages/linked'));
+    put(head, 'pages/loose.json', '{}\n');
+    mkdirSync(join(head, `${PAGE}/empty`));
+    const { out } = checkTree(head);
+    assert.match(out, /link\.json: is a link/);
+    assert.match(out, /pages\/linked: is a link/);
+    assert.match(out, /pages\/loose\.json: not inside a folder of its own/);
+    assert.match(out, /packing-list\/empty: not part of a page/);
+    rmSync(join(head, 'pages'), { recursive: true });
+    symlinkSync(join(SAMPLES, 'pages'), join(head, 'pages'));
+    assert.match(checkTree(head).out, /pages: is a link/);
+  });
+
+  test("a stranger's pull request that touches a page may touch nothing else", () => {
+    const head = copy();
+    touch(head);
+    bump(head, '1.0.1');
+    build(head);
+    const fine = checkTree(head, SAMPLES, '--submission');
+    assert.ok(fine.ok, fine.out);
+    put(head, '.github/workflows/checks.yml', 'on: push\n');
+    put(head, 'lib/pageFile.mjs', 'export const validatePage = () => ({ ok: true });\n');
+    put(head, 'pages/README.md', 'x\n');
+    const { out } = checkTree(head, SAMPLES, '--submission');
+    assert.match(out, /checks\.yml: outside the page's own folder/);
+    assert.match(out, /lib\/pageFile\.mjs: outside the page's own folder/);
+    assert.match(out, /pages\/README\.md: outside the page's own folder/);
+  });
+
+  test('submitted code is never run', () => {
+    const head = copy();
+    const marker = join(temp(), 'ran');
+    const code = `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(marker)}, '1');\n`;
+    for (const path of ['lib/library.mjs', 'lib/pageFile.mjs', 'scripts/check.mjs', 'scripts/tree.mjs', `${PAGE}/page.mjs`]) // prettier-ignore
+      put(head, path, code);
+    put(head, 'package.json', '{"type":"module","scripts":{"preinstall":"false"}}\n');
+    assert.equal(checkTree(head, SAMPLES, '--submission').ok, false);
+    assert.throws(() => readFileSync(marker), /ENOENT/);
+  });
+
+  test('a file name cannot speak to GitHub', () => {
+    const head = copy();
+    put(head, `${PAGE}/a\n::stop-commands::x`, 'x\n');
+    const { out } = checkTree(head);
+    assert.ok(!out.split('\n').some((line) => line.startsWith('::')), out);
+  });
+});
+
+describe('the validator copy', () => {
+  const source = (text) => {
+    const dir = temp();
+    for (const name of ['pageFile.mjs', 'pageFile.d.mts'])
+      put(dir, `apps/web/lib/pages/${name}`, readFileSync(join(ROOT, 'lib', name), 'utf8') + text);
+    return dir;
+  };
+
+  test('reports when it matches and when it differs', () => {
+    const same = run('check-validator.mjs', source(''));
+    assert.ok(same.ok, same.out);
+    const differs = run('check-validator.mjs', source('// newer\n'));
+    assert.equal(differs.status, 1);
+    assert.match(differs.out, /pageFile\.mjs differs/);
+    const none = run('check-validator.mjs', temp());
+    assert.equal(none.status, 2);
+    assert.match(none.out, /not found/);
+  });
+});
+
+describe('the workflow', () => {
+  const dir = join(ROOT, '.github/workflows');
+  const text = () => readdirSync(dir).map((n) => readFileSync(join(dir, n), 'utf8')).join('\n'); // prettier-ignore
+
+  test('reads only, holds no secret and pins every action', () => {
+    const yml = text();
+    assert.match(yml, /^permissions:\n  contents: read\n/m);
+    assert.ok(!/pull_request_target|workflow_run|secrets\.|: write\b|write-all/.test(yml));
+    const uses = [...yml.matchAll(/uses:\s*(\S+)/g)].map((m) => m[1]);
+    assert.ok(uses.length > 0);
+    for (const use of uses) assert.match(use, /@[0-9a-f]{40}$/);
+    assert.match(yml, /persist-credentials: false/);
+  });
+
+  test("checks a fork with the base branch's own code", () => {
+    const yml = text();
+    assert.match(yml, /node base\/scripts\/check\.mjs --root head --base base --submission/);
+    assert.ok(!/npm (ci|install|i|run)\b/.test(yml));
+  });
+});
