@@ -1,31 +1,57 @@
 name: checks
 
+# A stranger's branch never supplies this file: `push` is only this repo's own branches, and
+# `pull_request_target` takes it from main. Never add a `pull_request` trigger, and never run
+# anything from a fork's tree.
 on:
-  pull_request:
   push:
+    branches: ['**']
+  pull_request_target:
     branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  fork:
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # main, the same place this file came from.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: base
+          fetch-depth: 0
+          persist-credentials: false
+      # The pull request as it would merge, written out as files to read and checked by main's code.
+      # Fetched with git because the checkout action refuses a fork here.
+      - env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git -C base fetch --no-tags origin "pull/$PR/head"
+          tree=$(git -C base merge-tree --write-tree HEAD "$SHA")
+          git -C base worktree add --no-checkout --detach "$GITHUB_WORKSPACE/head"
+          git -C head read-tree --reset -u "$tree"
+          node base/scripts/check.mjs --root head --base base --submission
+
+  # Our own branches and main run their own code, so a change to the checks is tested.
+  own:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: head
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
-      # The base: for a pull request, the first parent of the merge commit checked out above.
-      - run: git -C head worktree add --detach "$GITHUB_WORKSPACE/base" HEAD^1
-      # A fork's files are only ever read, by the base branch's own checker.
-      - if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
-        run: node base/scripts/check.mjs --root head --base base --submission
-      # Our own branches and main run their own code, so a change to the checks is tested.
-      - if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        working-directory: head
+      # What the change is measured against: the commit before on main, else where the branch left it.
+      - run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then from=HEAD^1; else from=$(git -C head merge-base origin/main HEAD); fi
+          git -C head worktree add --detach "$GITHUB_WORKSPACE/base" "$from"
+      - working-directory: head
         run: |
           node --test test/*.test.mjs
           node scripts/check.mjs --base ../base

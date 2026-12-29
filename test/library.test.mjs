@@ -356,20 +356,75 @@ describe('the validator copy', () => {
 describe('the workflow', () => {
   const dir = join(ROOT, '.github/workflows');
   const text = () => readdirSync(dir).map((n) => readFileSync(join(dir, n), 'utf8')).join('\n'); // prettier-ignore
+  const job = (name) => new RegExp(`^  ${name}:\\n(?:(?:    .*)?\\n)+`, 'm').exec(text())[0];
 
   test('reads only, holds no secret and pins every action', () => {
     const yml = text();
     assert.match(yml, /^permissions:\n  contents: read\n/m);
-    assert.ok(!/pull_request_target|workflow_run|secrets\.|: write\b|write-all/.test(yml));
+    assert.ok(!/workflow_run|secrets\.|: write\b|write-all|allow-unsafe|actions\/cache/.test(yml));
     const uses = [...yml.matchAll(/uses:\s*(\S+)/g)].map((m) => m[1]);
     assert.ok(uses.length > 0);
     for (const use of uses) assert.match(use, /@[0-9a-f]{40}$/);
-    assert.match(yml, /persist-credentials: false/);
+    assert.equal(yml.match(/persist-credentials: false/g).length, uses.length);
   });
 
-  test("checks a fork with the base branch's own code", () => {
+  test('a fork cannot supply the workflow that checks it', () => {
     const yml = text();
-    assert.match(yml, /node base\/scripts\/check\.mjs --root head --base base --submission/);
+    // `pull_request` reads the workflow from the proposed merge; these two never do.
+    assert.ok(!/^\s+pull_request:|\[[^\]]*\bpull_request\b/m.test(yml));
+    assert.match(yml, /^  pull_request_target:\n    branches: \[main\]\n/m);
+    assert.match(job('fork'), /if: github\.event_name == 'pull_request_target' &&/);
+    assert.match(job('own'), /if: github\.event_name == 'push'\n/);
+    // The fork's job never asks for the fork's files as a checkout, nor works inside them.
+    assert.ok(!/\bref:|working-directory|node head\/|\bnpm\b/.test(job('fork')));
+    assert.match(job('fork'), /node base\/scripts\/check\.mjs --root head --base base --submission\n/);
     assert.ok(!/npm (ci|install|i|run)\b/.test(yml));
+  });
+
+  /** Runs the fork job's own script, as written, against a pull request made of these changes. */
+  function forkRun(change) {
+    const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { encoding: 'utf8', stdio: 'pipe' }).trim(); // prettier-ignore
+    const [origin, workspace] = [temp(), temp()];
+    cpSync(SAMPLES, origin, { recursive: true });
+    for (const path of ['lib', 'scripts', 'package.json']) cpSync(join(ROOT, path), join(origin, path), { recursive: true }); // prettier-ignore
+    git(origin, 'init', '-q', '-b', 'main');
+    git(origin, 'add', '-A');
+    git(origin, 'commit', '-qm', 'main');
+    git(origin, 'checkout', '-qb', 'theirs');
+    change(origin);
+    git(origin, 'add', '-A');
+    git(origin, 'commit', '-qm', 'theirs');
+    const sha = git(origin, 'rev-parse', 'HEAD');
+    git(origin, 'update-ref', 'refs/pull/7/head', sha);
+    git(origin, 'checkout', '-q', 'main');
+    execFileSync('git', ['clone', '-q', origin, join(workspace, 'base')], { stdio: 'pipe' });
+    const script = /\n        run: \|\n((?:          .*\n)+)/.exec(job('fork'))[1];
+    try {
+      const out = execFileSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], { cwd: workspace, env: { ...process.env, PR: '7', SHA: sha, GITHUB_WORKSPACE: workspace }, encoding: 'utf8', stdio: 'pipe' }); // prettier-ignore
+      return { ok: true, out };
+    } catch (err) {
+      return { ok: false, out: `${err.stdout}${err.stderr}` };
+    }
+  }
+
+  test("the fork job passes a good page and runs nothing of the fork's", () => {
+    const good = forkRun((root) => {
+      touch(root);
+      bump(root, '1.0.1');
+      build(root);
+    });
+    assert.ok(good.ok, good.out);
+    assert.match(good.out, /ok: 2 folders/);
+
+    const marker = join(temp(), 'ran');
+    const evil = forkRun((root) => {
+      touch(root);
+      const code = `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(marker)}, '1');\n`;
+      for (const path of ['scripts/check.mjs', 'scripts/tree.mjs', 'lib/library.mjs']) put(root, path, code); // prettier-ignore
+    });
+    assert.equal(evil.ok, false, evil.out);
+    assert.match(evil.out, /scripts\/check\.mjs: outside the page's own folder/);
+    assert.match(evil.out, /changed without a higher version/);
+    assert.throws(() => readFileSync(marker), /ENOENT/);
   });
 });

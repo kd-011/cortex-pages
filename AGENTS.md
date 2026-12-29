@@ -31,6 +31,7 @@ This repo is public. Nothing personal to anyone goes in it.
 
 ## Traps
 
+- Never add a `pull_request` trigger or run anything from a fork's tree: `pull_request_target` carries the repo's own token and cache. <!-- src: .github/workflows/checks.yml -->
 - A file with a finding is not checked further, because the validator's messages quote values. <!-- src: lib/library.mjs -->
 - Test secrets are joined at run time, so no secret-shaped string is committed. <!-- src: test/library.test.mjs -->
 - Changing anything in a folder makes `index.json` stale and needs a higher version. <!-- src: scripts/check.mjs -->

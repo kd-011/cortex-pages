@@ -18,12 +18,12 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 - `scripts/check.mjs`: every check, including the ones that compare with a base checkout. <!-- src: scripts/check.mjs -->
 - `scripts/build-index.mjs`: writes `index.json`. <!-- src: scripts/build-index.mjs -->
 - `scripts/check-validator.mjs`: says whether the copied validator still matches Cortex's. <!-- src: scripts/check-validator.mjs -->
-- `.github/workflows/checks.yml`: runs the checks on pull requests and on main. <!-- src: .github/workflows/checks.yml -->
+- `.github/workflows/checks.yml`: runs the checks on forks' pull requests and on pushes to this repo. <!-- src: .github/workflows/checks.yml -->
 
 ## Data flow
 
 1. A contributor adds or changes a folder and rebuilds the index. <!-- src: scripts/build-index.mjs -->
-2. For a fork, the workflow runs the base branch's checker over the sent files with `--submission`. For this repo's own branches and main it runs their own tests and checker. <!-- src: .github/workflows/checks.yml -->
+2. For a fork, `pull_request_target` runs main's workflow. It fetches the pull request with git, writes the merged tree out as files and runs main's checker over it with `--submission`. A push to this repo's own branches or main runs that commit's tests and checker. <!-- src: .github/workflows/checks.yml -->
 3. A reader takes `index.json`, fetches the files an entry lists, compares the hash and runs its own `validatePage` on `page.json`. <!-- src: lib/library.mjs, lib/pageFile.mjs -->
 
 `validateFolder({ kind, id, files })` takes every entry of a folder as `{ path, bytes, link?, folder? }` and answers `{ ok, entry }` or `{ ok: false, errors }`. It does not throw. <!-- src: lib/library.mjs -->
@@ -42,7 +42,9 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 
 Publishing is a merged pull request. The workflow has read-only permission and uses no secrets. <!-- src: .github/workflows/checks.yml -->
 
-A fork's pull request runs the workflow file from that pull request, so the reviewer, not the green tick, guards changes to the checks. <!-- src: .github/workflows/checks.yml -->
+The workflow that checks a fork comes from main, not from the pull request, and nothing from the fork is run. There is no `pull_request` trigger. <!-- src: .github/workflows/checks.yml -->
+
+A workflow file a fork adds itself is outside this repo's control: GitHub's approval setting for outside contributors is what holds it back. <!-- src: .github/workflows/checks.yml -->
 
 ## External services
 

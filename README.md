@@ -73,7 +73,8 @@ The checks catch the obvious. They do not replace reading your own files, and lo
 ## For maintainers
 
 - Read every page before merging and look at both previews: a picture cannot be scanned for secrets.
-- A pull request from a fork can edit the workflow that checks it. Treat any change outside `pages/`, `setups/` and `index.json` as a code change.
+- A fork's pull request is checked by main's workflow and main's code, so it cannot edit its own check. A green tick still says nothing about code: review any change outside `pages/`, `setups/` and `index.json` as code.
+- In the repo's Actions settings, require approval for all outside contributors: a fork can still add a workflow of its own.
 - To withdraw a page, delete its folder and add `"pages/<id>"` to `retired.json`. The id cannot be used again.
 - `lib/pageFile.mjs` is a copy of Cortex's validator. `node scripts/check-validator.mjs <cortex folder>` says when they differ.
 
