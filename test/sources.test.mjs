@@ -69,7 +69,10 @@ describe('the six pick-a-source pages', () => {
     const [balances] = blocksOf(page, 'list').filter((b) => sourceOf(page, b).where?.equals === 'Balance'); // prettier-ignore
     assert.ok(shown(balances).includes('amount'));
     const [bills] = blocksOf(page, 'countdown');
-    assert.deepEqual(sourceOf(page, bills).where, { field: 'category', equals: 'Bill' });
+    // From today on, soonest first: a bill gone by leaves the tab and stays under Recent.
+    const { where, sort } = sourceOf(page, bills);
+    assert.deepEqual(where, [{ field: 'date', when: 'upcoming' }, { field: 'category', equals: 'Bill' }]); // prettier-ignore
+    assert.deepEqual(sort, { field: 'date', dir: 'asc' });
     const [recent] = blocksOf(page, 'list').filter((b) => !sourceOf(page, b).where);
     assert.deepEqual(sourceOf(page, recent).sort, { field: 'date', dir: 'desc' });
     assert.ok(shown(recent).includes('amount'));
@@ -82,10 +85,31 @@ describe('the six pick-a-source pages', () => {
     for (const c of charts) assert.deepEqual([c.x, c.y], ['date', 'value']);
   });
 
-  test('Meals shows what is planned, soonest first, and every meal', () => {
+  test("Meals shows this week's meals, with every meal under them on the same screen", () => {
     const page = pageOf('meals');
-    assert.equal(blocksOf(page, 'countdown')[0].date, 'date');
-    assert.equal(blocksOf(page, 'list').length, 1);
+    const [week] = blocksOf(page, 'countdown');
+    assert.deepEqual(sourceOf(page, week).where, { field: 'date', when: 'this-week' });
+    // A connected service may send meals with no date, which a date condition leaves out. So the
+    // full list is not behind a tab, and it says which day each planned meal is for.
+    assert.equal(blocksOf(page, 'tabs').length, 0);
+    const [all] = blocksOf(page, 'list');
+    assert.equal(sourceOf(page, all).where, undefined);
+    assert.ok(shown(all).includes('date'));
+    assert.ok(page.blocks.findIndex((b) => allBlocks([b]).includes(week)) < page.blocks.findIndex((b) => allBlocks([b]).includes(all))); // prettier-ignore
+  });
+
+  test('sample rows are what the date conditions would keep on the day they were written', () => {
+    // The library's preview draws them as they are, so a row out of range would be a false picture.
+    const { plan, all } = read('meals', 'sample.json').sources;
+    const days = plan.map((r) => r.date).sort();
+    const monday = new Date(`${days[0]}T00:00:00Z`);
+    monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+    assert.ok((Date.parse(days.at(-1)) - monday) / 86_400_000 <= 6, 'plan spans more than one week');
+    assert.ok(all.length > plan.length, 'nothing shows what the week leaves out');
+    const money = read('money', 'sample.json').sources;
+    const past = money.all.filter((r) => r.category === 'Bill' && !money.bills.some((b) => b.date === r.date)); // prettier-ignore
+    assert.ok(past.length, 'no bill gone by in the sample');
+    for (const p of past) for (const b of money.bills) assert.ok(p.date < b.date);
   });
 
   test('Smart home shows each state and switches it, connected or not', () => {
