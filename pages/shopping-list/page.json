@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "shopping-list",
+  "name": "Shopping list",
+  "icon": "cart",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Add what you need and tick it off in the shop.",
+  "fields": [
+    {
+      "id": "item",
+      "label": "Item",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "bought",
+      "label": "In the trolley",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "items",
+      "kind": "entries",
+      "sort": {
+        "field": "bought",
+        "dir": "asc"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "form",
+      "fields": [
+        "item"
+      ],
+      "submit": "Add"
+    },
+    {
+      "type": "checklist",
+      "source": "items",
+      "title": "item",
+      "done": "bought"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "invented": true,
+  "sources": {
+    "items": [
+      {
+        "item": "Milk",
+        "bought": false
+      },
+      {
+        "item": "Sourdough",
+        "bought": false
+      },
+      {
+        "item": "Tomatoes",
+        "bought": false
+      },
+      {
+        "item": "Coffee beans",
+        "bought": false
+      },
+      {
+        "item": "Eggs",
+        "bought": true
+      },
+      {
+        "item": "Dish soap",
+        "bought": true
+      }
+    ]
+  }
+}

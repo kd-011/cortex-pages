@@ -1,0 +1,170 @@
+{
+  "invented": true,
+  "settings": {
+    "town": "Springfield"
+  },
+  "sources": {
+    "now": [
+      {
+        "temp_C": "24",
+        "weatherDesc": [
+          {
+            "value": "Sunny"
+          }
+        ]
+      }
+    ],
+    "place": [
+      {
+        "areaName": [
+          {
+            "value": "Springfield"
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-01-01",
+        "maxtempC": "31",
+        "mintempC": "18",
+        "hourly": [
+          {
+            "weatherDesc": [
+              {
+                "value": "Sunny"
+              }
+            ],
+            "chanceofrain": "0"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Sunny"
+              }
+            ],
+            "chanceofrain": "0"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Sunny"
+              }
+            ],
+            "chanceofrain": "0"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Sunny"
+              }
+            ],
+            "chanceofrain": "0"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Sunny"
+              }
+            ],
+            "chanceofrain": "0"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-02",
+        "maxtempC": "27",
+        "mintempC": "17",
+        "hourly": [
+          {
+            "weatherDesc": [
+              {
+                "value": "Partly cloudy"
+              }
+            ],
+            "chanceofrain": "12"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Partly cloudy"
+              }
+            ],
+            "chanceofrain": "12"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Partly cloudy"
+              }
+            ],
+            "chanceofrain": "12"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Partly cloudy"
+              }
+            ],
+            "chanceofrain": "12"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Partly cloudy"
+              }
+            ],
+            "chanceofrain": "12"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-03",
+        "maxtempC": "22",
+        "mintempC": "15",
+        "hourly": [
+          {
+            "weatherDesc": [
+              {
+                "value": "Light rain"
+              }
+            ],
+            "chanceofrain": "74"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Light rain"
+              }
+            ],
+            "chanceofrain": "74"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Light rain"
+              }
+            ],
+            "chanceofrain": "74"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Light rain"
+              }
+            ],
+            "chanceofrain": "74"
+          },
+          {
+            "weatherDesc": [
+              {
+                "value": "Light rain"
+              }
+            ],
+            "chanceofrain": "74"
+          }
+        ]
+      }
+    ]
+  }
+}

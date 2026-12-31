@@ -1,0 +1,27 @@
+{
+  "invented": true,
+  "sources": {
+    "all": [
+      {
+        "title": "Books to lend Sam",
+        "body": "The sailing one and the bread one."
+      },
+      {
+        "title": "Garden",
+        "body": "Move the basil out of the afternoon sun. Buy twine for the tomatoes."
+      },
+      {
+        "title": "Gift ideas",
+        "body": "A good torch. Socks that are not black. Tickets to something."
+      },
+      {
+        "title": "House Wi-Fi for guests",
+        "body": "Card is stuck inside the pantry door."
+      },
+      {
+        "title": "Recipe to try",
+        "body": "Charred corn with lime and salty cheese."
+      }
+    ]
+  }
+}

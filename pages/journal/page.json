@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "journal",
+  "name": "Journal",
+  "icon": "book",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "A few lines a day. Opens on today, with every past entry a tab away.",
+  "fields": [
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "entry",
+      "label": "Entry",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "all",
+      "kind": "entries",
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Day",
+          "blocks": [
+            {
+              "type": "calendar",
+              "source": "all",
+              "date": "date",
+              "title": "entry"
+            }
+          ]
+        },
+        {
+          "title": "All entries",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "all",
+              "title": "date",
+              "subtitle": "entry"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

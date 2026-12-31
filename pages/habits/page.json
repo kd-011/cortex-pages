@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "habits",
+  "name": "Habits",
+  "icon": "check",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Tick the days you did it and keep the streak going.",
+  "fields": [
+    {
+      "id": "name",
+      "label": "Habit",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "days",
+      "label": "Days done",
+      "type": "days"
+    }
+  ],
+  "sources": [
+    {
+      "id": "all",
+      "kind": "entries"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "This week",
+          "blocks": [
+            {
+              "type": "streak",
+              "source": "all",
+              "days": "days",
+              "title": "name"
+            }
+          ]
+        },
+        {
+          "title": "Edit",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "all",
+              "title": "name",
+              "meta": "days"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

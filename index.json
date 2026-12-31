@@ -1,5 +1,218 @@
 {
   "format": 1,
-  "pages": [],
+  "pages": [
+    {
+      "id": "countdowns",
+      "path": "pages/countdowns",
+      "name": "Countdowns",
+      "icon": "calendar",
+      "summary": "How long until the dates you care about, nearest first.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:c4650f5766d0d5cb6fd7dcd75a93632b9707ad25eba27c8b5394f0fede16eb19",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "focus-timer",
+      "path": "pages/focus-timer",
+      "name": "Focus timer",
+      "icon": "clock",
+      "summary": "Time one stretch of work, and see the minutes add up.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:cbeb631e7846808b64b0c18ebf1c0351eb57acbcaaec3c67006e27129f0b83ea",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "habits",
+      "path": "pages/habits",
+      "name": "Habits",
+      "icon": "check",
+      "summary": "Tick the days you did it and keep the streak going.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:4274e2202c4c38410e7c76bfe6356a5e057493019525a316d4db48d6edc42b92",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "journal",
+      "path": "pages/journal",
+      "name": "Journal",
+      "icon": "book",
+      "summary": "A few lines a day. Opens on today, with every past entry a tab away.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:bdf536115e0718e74edcd26e1685485f4a5396103f9b4d2c37fd2e7343f312b2",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "notes",
+      "path": "pages/notes",
+      "name": "Notes",
+      "icon": "notes",
+      "summary": "Quick notes, listed by title. Tap one to read or change it.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:bdfaff7de8f1ca7a955662ba15999494abba11b24d1e1346de2e2ccd5002e41d",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "reading-list",
+      "path": "pages/reading-list",
+      "name": "Reading list",
+      "icon": "book",
+      "summary": "Books to read, the one you are on, and the ones you finished.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:e57b15ef8e19a17da90dcf5f5e5d370fe79897d4bcd7a9cd65fdd70d2f83b632",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "shopping-list",
+      "path": "pages/shopping-list",
+      "name": "Shopping list",
+      "icon": "cart",
+      "summary": "Add what you need and tick it off in the shop.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:05ca55c1da174b53d276095b82edb9d3f90d4cc23c017dd6e7eb13af1bdb4172",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "weather",
+      "path": "pages/weather",
+      "name": "Weather",
+      "icon": "sun",
+      "summary": "The sky now and a three day forecast for your town, from wttr.in.",
+      "category": "daily",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [],
+        "hosts": [
+          "wttr.in"
+        ],
+        "sends": [
+          "town@wttr.in"
+        ],
+        "actions": []
+      },
+      "hash": "sha256:862daf5a1497c8384f725d4fb0d4773b7f8b5422b92a0a0e42e9313ed475279d",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    }
+  ],
   "setups": []
 }
