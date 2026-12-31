@@ -84,7 +84,7 @@
       "path": "pages/journal",
       "name": "Journal",
       "icon": "book",
-      "summary": "A few lines a day. Opens on today, with every past entry a tab away.",
+      "summary": "A few lines a day. Opens on today, with search over every past entry.",
       "category": "daily",
       "kind": "described",
       "author": "Cortex",
@@ -96,7 +96,7 @@
         "sends": [],
         "actions": []
       },
-      "hash": "sha256:bdf536115e0718e74edcd26e1685485f4a5396103f9b4d2c37fd2e7343f312b2",
+      "hash": "sha256:02914889f9fbfd9c3bd0ba945f63955bae9225ef6b3a72ad0d8a60458e247a76",
       "files": [
         "listing.json",
         "page.json",
@@ -110,7 +110,7 @@
       "path": "pages/notes",
       "name": "Notes",
       "icon": "notes",
-      "summary": "Quick notes, listed by title. Tap one to read or change it.",
+      "summary": "Quick notes, newest first, with search. Tap one to read or change it.",
       "category": "daily",
       "kind": "described",
       "author": "Cortex",
@@ -122,7 +122,7 @@
         "sends": [],
         "actions": []
       },
-      "hash": "sha256:bdfaff7de8f1ca7a955662ba15999494abba11b24d1e1346de2e2ccd5002e41d",
+      "hash": "sha256:ab6eaf83984565b2e47223e0b1b9b7aa263d2e77b505063b6e2e010805453b81",
       "files": [
         "listing.json",
         "page.json",
@@ -148,7 +148,7 @@
         "sends": [],
         "actions": []
       },
-      "hash": "sha256:e57b15ef8e19a17da90dcf5f5e5d370fe79897d4bcd7a9cd65fdd70d2f83b632",
+      "hash": "sha256:655edf1ebea61c73841b4d0fff0f27f1f25d4572a34d32da166b297e7a194bdd",
       "files": [
         "listing.json",
         "page.json",
@@ -162,7 +162,7 @@
       "path": "pages/shopping-list",
       "name": "Shopping list",
       "icon": "cart",
-      "summary": "Add what you need and tick it off in the shop.",
+      "summary": "Add what you need, tick it off in the shop, then clear what you ticked.",
       "category": "daily",
       "kind": "described",
       "author": "Cortex",
@@ -174,7 +174,7 @@
         "sends": [],
         "actions": []
       },
-      "hash": "sha256:05ca55c1da174b53d276095b82edb9d3f90d4cc23c017dd6e7eb13af1bdb4172",
+      "hash": "sha256:af0efaaef304cacafddccb58c0637ee1c5d4276d8deae6d80faecb225aa175e1",
       "files": [
         "listing.json",
         "page.json",

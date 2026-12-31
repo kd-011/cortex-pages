@@ -6,13 +6,15 @@
   "version": "1.0.0",
   "author": "Cortex",
   "change": "First version",
-  "description": "A few lines a day. Opens on today, with every past entry a tab away.",
+  "description": "A few lines a day. Opens on today, with search over every past entry.",
+  "search": true,
   "fields": [
     {
       "id": "date",
       "label": "Date",
       "type": "date",
-      "required": true
+      "required": true,
+      "start": "today"
     },
     {
       "id": "entry",

@@ -28,7 +28,8 @@
         "Reading",
         "Finished"
       ],
-      "required": true
+      "required": true,
+      "start": "To read"
     }
   ],
   "sources": [

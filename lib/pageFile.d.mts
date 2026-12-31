@@ -22,16 +22,30 @@ export interface PageField {
   type: 'text' | 'longtext' | 'number' | 'boolean' | 'date' | 'datetime' | 'choice' | 'image' | 'days'; // prettier-ignore
   options?: string[];
   required?: boolean;
+  /** What a new entry starts on: `today` for a date, `now` for a date and time, or an option. */
+  start?: string;
 }
 
 /** A plain value a query parameter may hold. */
 export type PageParam = string | number | boolean;
+
+/** A kind of data a page may ask for without naming who has it. */
+export type DataKind = 'money' | 'health' | 'meals' | 'home' | 'printers' | 'watchlist';
 
 /** Where a block gets its data. */
 export type PageSource =
   | {
       id: string;
       kind: 'entries';
+      where?: { field: string; equals: PageParam };
+      sort?: { field: string; dir: 'asc' | 'desc' };
+      limit?: number;
+    }
+  | {
+      id: string;
+      /** The person says where it comes from: their own entries, an extension or a service. */
+      kind: 'pick';
+      data: DataKind;
       where?: { field: string; equals: PageParam };
       sort?: { field: string; dir: 'asc' | 'desc' };
       limit?: number;
@@ -50,7 +64,9 @@ export type PageSource =
 export type PageAction =
   | { id: string; label: string; kind: 'set'; field: string; value: unknown }
   | { id: string; label: string; kind: 'delete' }
-  | { id: string; label: string; kind: 'connector'; connector: string; action: string };
+  | { id: string; label: string; kind: 'connector'; connector: string; action: string }
+  /** One of the picked kind's own actions, whichever service serves it. */
+  | { id: string; label: string; kind: 'run'; action: string };
 
 /** One piece of the screen. */
 export type PageBlock =
@@ -64,7 +80,15 @@ export type PageBlock =
       meta?: string;
       actions?: string[];
     }
-  | { type: 'checklist'; source: string; title: string; done: string; actions?: string[] }
+  | {
+      type: 'checklist';
+      source: string;
+      title: string;
+      done: string;
+      actions?: string[];
+      /** One button that removes every ticked row, with Undo. */
+      clearTicked?: boolean;
+    }
   | {
       type: 'table';
       source: string;
@@ -119,6 +143,8 @@ export interface PageFile {
   author: string;
   change: string;
   description?: string;
+  /** A search field over the page's own entries. */
+  search?: boolean;
   hosts?: string[];
   settings?: PageSetting[];
   fields?: PageField[];
@@ -138,6 +164,11 @@ export interface PageAccess {
 export const PAGE_FORMAT: 1;
 export const MAX_PAGE_CHARS: number;
 export const MAX_IMAGE_CHARS: number;
+export const SEARCHED_TYPES: string[];
+export const DATA_KINDS: Record<DataKind, { label: string; fields: PageField[]; actions: string[] }>; // prettier-ignore
+export function pickedKind(page: PageFile): DataKind | null;
+export function pageFields(page: PageFile): PageField[];
+export function resolvePage(page: PageFile, choice: string | null): PageFile;
 export function publicHostProblem(host: unknown): string | null;
 export function settingProblem(setting: PageSetting, value: unknown): string | null;
 export function fieldProblem(field: PageField, value: unknown): string | null;

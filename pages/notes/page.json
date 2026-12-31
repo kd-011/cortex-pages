@@ -6,7 +6,8 @@
   "version": "1.0.0",
   "author": "Cortex",
   "change": "First version",
-  "description": "Quick notes, listed by title. Tap one to read or change it.",
+  "description": "Quick notes, newest first, with search. Tap one to read or change it.",
+  "search": true,
   "fields": [
     {
       "id": "title",
@@ -25,8 +26,8 @@
       "id": "all",
       "kind": "entries",
       "sort": {
-        "field": "title",
-        "dir": "asc"
+        "field": "_created",
+        "dir": "desc"
       }
     }
   ],
