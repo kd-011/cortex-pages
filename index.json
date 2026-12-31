@@ -138,7 +138,7 @@
       "path": "pages/meals",
       "name": "Meals",
       "icon": "utensils",
-      "summary": "What is for dinner this week, and every meal you know how to make.",
+      "summary": "What you are eating this week, and every meal you have.",
       "category": "pick-a-source",
       "kind": "described",
       "author": "Cortex",
@@ -152,7 +152,7 @@
         "sends": [],
         "actions": []
       },
-      "hash": "sha256:b581da55b6c4b7842439952502b9e92d1a7be649574b9da7c86c9dbb25d33476",
+      "hash": "sha256:55ef366c21a55632b73c8858c49e64c78dcfb75a8a18a89a31873a2b6a70f741",
       "files": [
         "listing.json",
         "page.json",
@@ -180,7 +180,7 @@
         "sends": [],
         "actions": []
       },
-      "hash": "sha256:31d75e159e0ef98df7f94e0dd704d235f98540ca0c68b52d52f884d4ed0d2b40",
+      "hash": "sha256:70c5c1b8eb22caab5e5d74eb09a3ecb8c05bed2eb260143f4dd765bbb1516b41",
       "files": [
         "listing.json",
         "page.json",

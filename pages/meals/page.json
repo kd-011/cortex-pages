@@ -6,13 +6,17 @@
   "version": "1.0.0",
   "author": "Cortex",
   "change": "First version",
-  "description": "What is for dinner this week, and every meal you know how to make.",
+  "description": "What you are eating this week, and every meal you have.",
   "search": true,
   "sources": [
     {
       "id": "plan",
       "kind": "pick",
       "data": "meals",
+      "where": {
+        "field": "date",
+        "when": "this-week"
+      },
       "sort": {
         "field": "date",
         "dir": "asc"
@@ -30,30 +34,27 @@
   ],
   "blocks": [
     {
-      "type": "tabs",
-      "tabs": [
+      "type": "section",
+      "title": "This week",
+      "blocks": [
         {
-          "title": "This week",
-          "blocks": [
-            {
-              "type": "countdown",
-              "source": "plan",
-              "date": "date",
-              "title": "name"
-            }
-          ]
-        },
+          "type": "countdown",
+          "source": "plan",
+          "date": "date",
+          "title": "name"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "All meals",
+      "blocks": [
         {
-          "title": "All meals",
-          "blocks": [
-            {
-              "type": "list",
-              "source": "all",
-              "title": "name",
-              "subtitle": "meal",
-              "meta": "minutes"
-            }
-          ]
+          "type": "list",
+          "source": "all",
+          "title": "name",
+          "subtitle": "meal",
+          "meta": "date"
         }
       ]
     }

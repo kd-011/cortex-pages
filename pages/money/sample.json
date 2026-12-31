@@ -51,6 +51,12 @@
         "category": "Groceries"
       },
       {
+        "date": "2026-12-30",
+        "name": "Water",
+        "amount": -61.3,
+        "category": "Bill"
+      },
+      {
         "date": "2026-12-29",
         "name": "Bus pass",
         "amount": -20,

@@ -35,10 +35,16 @@
       "id": "bills",
       "kind": "pick",
       "data": "money",
-      "where": {
-        "field": "category",
-        "equals": "Bill"
-      },
+      "where": [
+        {
+          "field": "date",
+          "when": "upcoming"
+        },
+        {
+          "field": "category",
+          "equals": "Bill"
+        }
+      ],
       "sort": {
         "field": "date",
         "dir": "asc"
@@ -72,7 +78,7 @@
             },
             {
               "type": "text",
-              "text": "Shows anything with the category Bill."
+              "text": "Shows anything with the category Bill, from today on."
             }
           ]
         },
