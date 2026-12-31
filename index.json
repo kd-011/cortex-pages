@@ -2,6 +2,90 @@
   "format": 1,
   "pages": [
     {
+      "id": "backups",
+      "path": "pages/backups",
+      "name": "Backups",
+      "icon": "archive",
+      "summary": "Whether your backups ran, and whether the last test restore worked.",
+      "category": "cortex",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "cortex:backups"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:1e326e742069132ff5c9ed662b282ecdeb425633acc4f1f9fc5eca94ff6b716b",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "bugs",
+      "path": "pages/bugs",
+      "name": "Bugs",
+      "icon": "bug",
+      "summary": "The errors still open, how bad they look and how often they happen.",
+      "category": "cortex",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "cortex:bugs"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:3375aba3215b518fdba06a92de88119b03e69e57a1b3c3eaa0f9e0d724d7fee7",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "costs",
+      "path": "pages/costs",
+      "name": "Costs",
+      "icon": "wallet",
+      "summary": "What you pay each month, what renews next and where it goes.",
+      "category": "cortex",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "cortex:costs"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:332162a6da11fee6cd5ddd9d3a296852e04ffbcdd43ab44dcf30ec2fcf1d49fa",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
       "id": "countdowns",
       "path": "pages/countdowns",
       "name": "Countdowns",
@@ -99,6 +183,34 @@
         "actions": []
       },
       "hash": "sha256:aa4129144a56d30cbe32a3fec2400a7a8a5abb4823e9cd269c06d0305fad45b6",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "jobs",
+      "path": "pages/jobs",
+      "name": "Jobs",
+      "icon": "clock",
+      "summary": "Your scheduled jobs, how each last went and when it is set to run.",
+      "category": "cortex",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "cortex:jobs"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:5c0800a4bed7a4fac4d34fdb4fe2a2b59b7e49db8524e05513322bbcaf5b78dc",
       "files": [
         "listing.json",
         "page.json",
@@ -318,6 +430,62 @@
         ]
       },
       "hash": "sha256:4f7e77b4d74a850bfa8a6b01c1dbc2b5477a32d32024bbc57e9fdbb385785a51",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "uptime",
+      "path": "pages/uptime",
+      "name": "Uptime",
+      "icon": "status",
+      "summary": "Which of your sites are up, and how quickly they answer.",
+      "category": "cortex",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "cortex:uptime"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:5be0eff885110791e553e12dd643e77810a842b5407bc90adfd33dbe82a1c1ec",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "usage",
+      "path": "pages/usage",
+      "name": "Usage and limits",
+      "icon": "trends",
+      "summary": "How much of your Claude limits you have used, and what is left.",
+      "category": "cortex",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "cortex:usage"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:f847a30b64a78c857bc2fee02a39650b1ae32f8042936de4f96180bb39f7c173",
       "files": [
         "listing.json",
         "page.json",

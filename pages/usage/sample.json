@@ -1,0 +1,21 @@
+{
+  "invented": true,
+  "sources": {
+    "usage": [
+      {
+        "name": "5-hour limit",
+        "used": 38,
+        "left": 62,
+        "resets": "2027-01-01T06:00:00.000Z",
+        "state": "ok"
+      },
+      {
+        "name": "weekly limit",
+        "used": 84,
+        "left": 16,
+        "resets": "2027-01-04T01:00:00.000Z",
+        "state": "warning"
+      }
+    ]
+  }
+}

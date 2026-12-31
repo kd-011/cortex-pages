@@ -1,0 +1,57 @@
+{
+  "invented": true,
+  "sources": {
+    "costs": [
+      {
+        "name": "Web server",
+        "category": "infra",
+        "project": "website",
+        "monthly": 18,
+        "amount": 12,
+        "currency": "USD",
+        "period": "month"
+      },
+      {
+        "name": "Model credit",
+        "category": "ai",
+        "monthly": 42.5,
+        "amount": 42.5,
+        "currency": "AUD",
+        "period": "month"
+      },
+      {
+        "name": "example.com domain",
+        "category": "domains",
+        "project": "website",
+        "monthly": 2.5,
+        "amount": 30,
+        "currency": "AUD",
+        "period": "year",
+        "renews": "2027-03-14"
+      },
+      {
+        "name": "Password manager",
+        "category": "software",
+        "monthly": 5,
+        "amount": 60,
+        "currency": "AUD",
+        "period": "year",
+        "renews": "2027-02-02"
+      },
+      {
+        "name": "Backup storage",
+        "category": "infra",
+        "monthly": 7.45,
+        "amount": 7.45,
+        "currency": "AUD",
+        "period": "month"
+      },
+      {
+        "name": "Text messages",
+        "category": "software",
+        "currency": "AUD",
+        "period": "variable"
+      }
+    ]
+  }
+}

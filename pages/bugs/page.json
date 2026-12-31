@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "bugs",
+  "name": "Bugs",
+  "icon": "bug",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "The errors still open, how bad they look and how often they happen.",
+  "sources": [
+    {
+      "id": "bugs",
+      "kind": "cortex",
+      "query": "bugs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "source": "bugs",
+      "label": "Open bugs",
+      "aggregate": "count"
+    },
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Open",
+          "blocks": [
+            {
+              "type": "status",
+              "source": "bugs",
+              "title": "title",
+              "state": "severity",
+              "detail": "app"
+            }
+          ]
+        },
+        {
+          "title": "Detail",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "bugs",
+              "columns": [
+                {
+                  "field": "title",
+                  "label": "Bug"
+                },
+                {
+                  "field": "app",
+                  "label": "App"
+                },
+                {
+                  "field": "count",
+                  "label": "Times seen"
+                },
+                {
+                  "field": "status",
+                  "label": "Status"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Errors Cortex has caught in itself and in apps that report to it. Nothing to set up: an empty list means none are open."
+    }
+  ]
+}

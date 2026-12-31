@@ -1,0 +1,36 @@
+{
+  "invented": true,
+  "sources": {
+    "uptime": [
+      {
+        "name": "Shopfront",
+        "group": "Public",
+        "state": "up",
+        "ms": 182
+      },
+      {
+        "name": "Booking form",
+        "group": "Public",
+        "state": "down"
+      },
+      {
+        "name": "Photo library",
+        "group": "Home",
+        "state": "up",
+        "ms": 64
+      },
+      {
+        "name": "Wiki",
+        "group": "Home",
+        "state": "up",
+        "ms": 121
+      },
+      {
+        "name": "Status feed",
+        "group": "Public",
+        "state": "up",
+        "ms": 340
+      }
+    ]
+  }
+}

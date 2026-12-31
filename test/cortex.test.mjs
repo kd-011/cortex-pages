@@ -34,8 +34,8 @@ const index = JSON.parse(readFileSync(join(ROOT, 'index.json'), 'utf8'));
 const read = (id, name) => JSON.parse(readFileSync(join(ROOT, 'pages', id, name), 'utf8'));
 const pageOf = (id) => read(id, 'page.json');
 const blocksOf = (page, type) => allBlocks(page.blocks).filter((b) => b.type === type);
-/** The row fields a block shows. */
-const shown = (block) => [block.title, block.subtitle, block.meta, block.state, block.detail, block.value, block.date, block.x, block.y, ...(block.columns ?? []).map((c) => c.field)].filter(Boolean); // prettier-ignore
+/** The row fields a block shows. A section's title is a heading, not a field. */
+const shown = (block) => block.type === 'section' ? [] : [block.title, block.subtitle, block.meta, block.state, block.detail, block.value, block.date, block.x, block.y, ...(block.columns ?? []).map((c) => c.field)].filter(Boolean); // prettier-ignore
 
 test('the index lists the 20 pages of the plan and nothing else', () => {
   const all = [...DAILY, ...PICKED, ...Object.keys(PAGES)].sort();

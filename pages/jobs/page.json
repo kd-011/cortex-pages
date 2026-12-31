@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "jobs",
+  "name": "Jobs",
+  "icon": "clock",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Your scheduled jobs, how each last went and when it is set to run.",
+  "sources": [
+    {
+      "id": "jobs",
+      "kind": "cortex",
+      "query": "jobs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Status",
+          "blocks": [
+            {
+              "type": "status",
+              "source": "jobs",
+              "title": "name",
+              "state": "state"
+            }
+          ]
+        },
+        {
+          "title": "Schedules",
+          "blocks": [
+            {
+              "type": "table",
+              "source": "jobs",
+              "columns": [
+                {
+                  "field": "name",
+                  "label": "Job"
+                },
+                {
+                  "field": "schedule",
+                  "label": "Schedule"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Cortex's scheduled jobs, and this machine's timers where Machine services is on. Nothing here? Ask Cortex in chat to do something on a schedule."
+    }
+  ]
+}

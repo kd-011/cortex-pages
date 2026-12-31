@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "costs",
+  "name": "Costs",
+  "icon": "wallet",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "What you pay each month, what renews next and where it goes.",
+  "sources": [
+    {
+      "id": "costs",
+      "kind": "cortex",
+      "query": "costs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "source": "costs",
+      "label": "A month",
+      "value": "monthly",
+      "aggregate": "sum",
+      "unit": "AUD"
+    },
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Items",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "costs",
+              "title": "name",
+              "subtitle": "category",
+              "meta": "monthly"
+            }
+          ]
+        },
+        {
+          "title": "Renewals",
+          "blocks": [
+            {
+              "type": "countdown",
+              "source": "costs",
+              "date": "renews",
+              "title": "name"
+            }
+          ]
+        },
+        {
+          "title": "By category",
+          "blocks": [
+            {
+              "type": "chart",
+              "source": "costs",
+              "kind": "donut",
+              "x": "category",
+              "y": "monthly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "AUD a month, from your cost register. A blank one has no monthly price and is not in the total. Empty? Ask Cortex in chat to add what you pay for."
+    }
+  ]
+}
