@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "notes",
+  "name": "Notes",
+  "icon": "notes",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Quick notes, newest first, with search. Tap one to read or change it.",
+  "search": true,
+  "fields": [
+    {
+      "id": "title",
+      "label": "Title",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "body",
+      "label": "Note",
+      "type": "longtext"
+    }
+  ],
+  "sources": [
+    {
+      "id": "all",
+      "kind": "entries",
+      "sort": {
+        "field": "_created",
+        "dir": "desc"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "list",
+      "source": "all",
+      "title": "title",
+      "subtitle": "body"
+    }
+  ]
+}

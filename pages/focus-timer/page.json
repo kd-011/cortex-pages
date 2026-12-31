@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "id": "focus-timer",
+  "name": "Focus timer",
+  "icon": "clock",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Time one stretch of work, and see the minutes add up.",
+  "settings": [
+    {
+      "id": "minutes",
+      "label": "Minutes per session",
+      "type": "number",
+      "default": 25
+    }
+  ],
+  "fields": [
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "minutes",
+      "label": "Minutes",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "log",
+      "kind": "entries",
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Timer",
+          "blocks": [
+            {
+              "type": "timer",
+              "minutesSetting": "minutes",
+              "log": {
+                "date": "date",
+                "minutes": "minutes"
+              }
+            }
+          ]
+        },
+        {
+          "title": "History",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "log",
+              "label": "Minutes focused",
+              "value": "minutes",
+              "aggregate": "sum"
+            },
+            {
+              "type": "figure",
+              "source": "log",
+              "label": "Sessions",
+              "aggregate": "count"
+            },
+            {
+              "type": "chart",
+              "source": "log",
+              "kind": "bar",
+              "x": "date",
+              "y": "minutes"
+            },
+            {
+              "type": "list",
+              "source": "log",
+              "title": "date",
+              "meta": "minutes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

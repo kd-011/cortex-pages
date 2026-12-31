@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "weather",
+  "name": "Weather",
+  "icon": "sun",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "The sky now and a three day forecast for your town, from wttr.in.",
+  "hosts": [
+    "wttr.in"
+  ],
+  "settings": [
+    {
+      "id": "town",
+      "label": "Town",
+      "type": "text",
+      "sendsTo": "wttr.in",
+      "hint": "Add the country if the name is common."
+    }
+  ],
+  "sources": [
+    {
+      "id": "now",
+      "kind": "http",
+      "url": "https://wttr.in/{town}?format=j1",
+      "rows": "current_condition",
+      "every": 3600
+    },
+    {
+      "id": "place",
+      "kind": "http",
+      "url": "https://wttr.in/{town}?format=j1",
+      "rows": "nearest_area",
+      "every": 3600
+    },
+    {
+      "id": "days",
+      "kind": "http",
+      "url": "https://wttr.in/{town}?format=j1",
+      "rows": "weather",
+      "every": 3600
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "source": "now",
+      "label": "Now",
+      "value": "temp_C",
+      "unit": "°C"
+    },
+    {
+      "type": "figure",
+      "source": "now",
+      "label": "Sky",
+      "value": "weatherDesc.0.value"
+    },
+    {
+      "type": "figure",
+      "source": "place",
+      "label": "Near",
+      "value": "areaName.0.value"
+    },
+    {
+      "type": "table",
+      "source": "days",
+      "columns": [
+        {
+          "field": "date",
+          "label": "Day"
+        },
+        {
+          "field": "hourly.4.weatherDesc.0.value",
+          "label": "Noon"
+        },
+        {
+          "field": "maxtempC",
+          "label": "High °C"
+        },
+        {
+          "field": "mintempC",
+          "label": "Low °C"
+        },
+        {
+          "field": "hourly.4.chanceofrain",
+          "label": "Rain %"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Weather data from wttr.in"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "invented": true,
+  "sources": {
+    "all": [
+      {
+        "name": "Trip to the coast",
+        "date": "2027-01-16"
+      },
+      {
+        "name": "Priya's birthday",
+        "date": "2027-02-03"
+      },
+      {
+        "name": "Car rego due",
+        "date": "2027-03-22"
+      },
+      {
+        "name": "Half marathon",
+        "date": "2027-06-13"
+      }
+    ]
+  }
+}

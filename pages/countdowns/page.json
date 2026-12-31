@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "countdowns",
+  "name": "Countdowns",
+  "icon": "calendar",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "How long until the dates you care about, nearest first.",
+  "fields": [
+    {
+      "id": "name",
+      "label": "What",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "all",
+      "kind": "entries"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "countdown",
+      "source": "all",
+      "date": "date",
+      "title": "name"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "id": "reading-list",
+  "name": "Reading list",
+  "icon": "book",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Books to read, the one you are on, and the ones you finished.",
+  "fields": [
+    {
+      "id": "title",
+      "label": "Title",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "author",
+      "label": "Author",
+      "type": "text"
+    },
+    {
+      "id": "shelf",
+      "label": "Shelf",
+      "type": "choice",
+      "options": [
+        "To read",
+        "Reading",
+        "Finished"
+      ],
+      "required": true,
+      "start": "To read"
+    }
+  ],
+  "sources": [
+    {
+      "id": "toread",
+      "kind": "entries",
+      "where": {
+        "field": "shelf",
+        "equals": "To read"
+      }
+    },
+    {
+      "id": "reading",
+      "kind": "entries",
+      "where": {
+        "field": "shelf",
+        "equals": "Reading"
+      }
+    },
+    {
+      "id": "finished",
+      "kind": "entries",
+      "where": {
+        "field": "shelf",
+        "equals": "Finished"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "start",
+      "label": "Start reading",
+      "kind": "set",
+      "field": "shelf",
+      "value": "Reading"
+    },
+    {
+      "id": "finish",
+      "label": "Finished",
+      "kind": "set",
+      "field": "shelf",
+      "value": "Finished"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "To read",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "toread",
+              "title": "title",
+              "subtitle": "author",
+              "actions": [
+                "start",
+                "finish"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reading",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "reading",
+              "title": "title",
+              "subtitle": "author",
+              "actions": [
+                "finish"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Finished",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "finished",
+              "title": "title",
+              "subtitle": "author"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

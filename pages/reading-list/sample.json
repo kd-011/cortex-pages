@@ -1,0 +1,36 @@
+{
+  "invented": true,
+  "sources": {
+    "toread": [
+      {
+        "title": "Kidnapped",
+        "author": "Robert Louis Stevenson",
+        "shelf": "To read"
+      },
+      {
+        "title": "Middlemarch",
+        "author": "George Eliot",
+        "shelf": "To read"
+      },
+      {
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "shelf": "To read"
+      }
+    ],
+    "reading": [
+      {
+        "title": "Persuasion",
+        "author": "Jane Austen",
+        "shelf": "Reading"
+      }
+    ],
+    "finished": [
+      {
+        "title": "Dracula",
+        "author": "Bram Stoker",
+        "shelf": "Finished"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "invented": true,
+  "sources": {
+    "log": [
+      {
+        "date": "2027-01-01",
+        "minutes": 25
+      },
+      {
+        "date": "2027-01-01",
+        "minutes": 25
+      },
+      {
+        "date": "2026-12-31",
+        "minutes": 50
+      },
+      {
+        "date": "2026-12-30",
+        "minutes": 25
+      },
+      {
+        "date": "2026-12-29",
+        "minutes": 75
+      },
+      {
+        "date": "2026-12-28",
+        "minutes": 25
+      }
+    ]
+  }
+}

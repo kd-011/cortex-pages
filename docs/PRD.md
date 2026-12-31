@@ -24,6 +24,8 @@ People who run a Cortex and want to add or share a page. They reach it through G
 - **[shipped]** Checks refuse undeclared hosts, changed ids, versions that did not go up, stray or oversized files, likely secrets and personal details. <!-- src: lib/library.mjs, scripts/check.mjs -->
 - **[shipped]** Pull requests from forks are checked with read-only permission, no secrets and none of their code run. <!-- src: .github/workflows/checks.yml -->
 - **[shipped]** A sample page and setup to copy, kept as test data and not published. <!-- src: test/samples/index.json -->
+- **[shipped]** Eight daily pages: Notes, Journal, Habits, Reading list, Shopping list, Weather, Countdowns and Focus timer. Only Weather reaches outside, sending the typed town to wttr.in. <!-- src: index.json, test/daily.test.mjs -->
+- **[shipped]** Notes and Journal have search, Notes lists newest first, a new Journal entry is dated today, a new book starts on To read and Shopping list clears what is ticked. These need a Cortex with cortex#1436; an older one refuses the four pages. <!-- src: pages/notes/page.json, pages/journal/page.json, pages/reading-list/page.json, pages/shopping-list/page.json, test/daily.test.mjs -->
 
 ## Non-goals
 
@@ -31,4 +33,4 @@ No payments, ratings, comments or accounts. No pages that ship code yet: every p
 
 ## Unverified
 
-Browsing, adding and sharing from inside Cortex are not part of this repo, and nothing here confirms they exist yet. No pages are published yet.
+Browsing, adding and sharing from inside Cortex are not part of this repo, and nothing here confirms them.
