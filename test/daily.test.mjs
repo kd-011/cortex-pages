@@ -1,7 +1,6 @@
 /**
  * Acceptance tests for the eight daily pages: each is published, passes the library's checks and
- * holds the blocks that do what the page promises. What the block set cannot do (search, clearing
- * every ticked row at once) is not tested here.
+ * holds the blocks that do what the page promises.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -55,17 +54,20 @@ describe('the eight daily pages', () => {
     assert.ok(blocksOf(page, 'text').some((b) => b.text.includes('wttr.in')), 'no credit'); // prettier-ignore
   });
 
-  test('Notes keeps a title and longer words, listed by title', () => {
+  test('Notes keeps a title and longer words, can be searched and lists the newest first', () => {
     const page = pageOf('notes');
     const [list] = blocksOf(page, 'list');
     assert.equal(fieldOf(page, list.subtitle).type, 'longtext');
-    assert.deepEqual(sourceOf(page, list.source).sort, { field: list.title, dir: 'asc' });
+    assert.equal(page.search, true);
+    assert.deepEqual(sourceOf(page, list.source).sort, { field: '_created', dir: 'desc' });
   });
 
-  test('Journal has a calendar, which opens on today, and the newest entry first', () => {
+  test('Journal can be searched, opens on today, dates a new entry today and lists the newest first', () => {
     const page = pageOf('journal');
+    assert.equal(page.search, true);
     const [calendar] = blocksOf(page, 'calendar');
     assert.equal(fieldOf(page, calendar.date).required, true);
+    assert.equal(fieldOf(page, calendar.date).start, 'today');
     const [list] = blocksOf(page, 'list');
     assert.deepEqual(sourceOf(page, list.source).sort, { field: calendar.date, dir: 'desc' });
   });
@@ -83,12 +85,14 @@ describe('the eight daily pages', () => {
     assert.deepEqual(shelves, ['To read', 'Reading', 'Finished']);
     assert.deepEqual(fieldOf(page, 'shelf').options, shelves);
     assert.equal(fieldOf(page, 'shelf').required, true);
+    assert.equal(fieldOf(page, 'shelf').start, 'To read');
     assert.deepEqual(page.actions.map((a) => a.value), ['Reading', 'Finished']); // prettier-ignore
   });
 
-  test('Shopping list ticks off, with what is still to buy on top', () => {
+  test('Shopping list ticks off and clears ticked, with what is still to buy on top', () => {
     const page = pageOf('shopping-list');
     const [checklist] = blocksOf(page, 'checklist');
+    assert.equal(checklist.clearTicked, true);
     // Required, so a new item holds "not ticked" and sorts above the ticked ones.
     assert.equal(fieldOf(page, checklist.done).required, true);
     assert.deepEqual(sourceOf(page, checklist.source).sort, { field: checklist.done, dir: 'asc' });
