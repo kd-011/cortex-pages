@@ -41,11 +41,28 @@ The library also requires `description`.
 
 | `kind` | Takes | Reads |
 |---|---|---|
-| `entries` | `where` (`field`, `equals`), `sort` (`field` or `_created`, `dir` `asc` or `desc`), `limit` up to 500 | The page's own entries. `_created` is when the entry was added: `desc` is newest first, `asc` oldest first |
+| `entries` | `where` (see Filtering rows), `sort` (`field` or `_created`, `dir` `asc` or `desc`), `limit` up to 500 | The page's own entries. `_created` is when the entry was added: `desc` is newest first, `asc` oldest first |
 | `pick` | `data` (a kind, below), `where`, `sort`, `limit` | Whatever the person chose for that kind |
 | `cortex` | `query`, `params` | A named read-only Cortex query: the six below, or one of the chat chart queries, whose rows are `series`, `label`, `value`, `unit` |
 | `connector` | `connector`, `query` | A built-in connector by name (`home-assistant`, `hotend`, `recipes`), its query being its kind of data. Prefer `pick`, which works for anyone |
 | `http` | `url`, `rows` (where the list sits in the answer), `every` (60 to 86400 seconds, default 900) | A public https address on a declared host |
+
+### Filtering rows
+
+`where` on an `entries` or `pick` source holds one condition, or a list of two with one of each kind. A row has to pass both.
+
+| Condition | Keeps |
+|---|---|
+| `{ "field": "category", "equals": "Bill" }` | Rows whose field is exactly that value. A missing true-or-false field reads as `false` |
+| `{ "field": "date", "when": "upcoming" }` | Today or later |
+| `{ "field": "date", "when": "past" }` | Before today |
+| `{ "field": "date", "when": "this-week" }` | Monday to Sunday of the week today is in |
+
+```json
+"where": [{ "field": "date", "when": "upcoming" }, { "field": "category", "equals": "Bill" }]
+```
+
+`when` needs a `date` or `datetime` field; another word, another field type, both `equals` and `when` in one condition, or two of a kind are refused. Days are counted in the time zone in the person's Profile, and weeks start on Monday, as the `calendar` block draws them. A date and time written without a zone is the person's own clock; one ending in `Z` or an offset is moved to their zone first. A row whose date is missing or unreadable is left out. Conditions apply before `sort` and `limit`, the same for own entries and a chosen source. The page library's preview ignores `when`, since sample dates go by.
 
 `params` are literal values written in the file. A `{name}` slot in a `url` may only name a setting whose `sendsTo` is that URL's host, written out in full. That is the one way anything the person holds leaves the machine: no entry, query row or connector row can go into an address. There are no links or image addresses in the format.
 
@@ -64,6 +81,7 @@ A page with a `pick` source asks for a kind of data, not a service, and the pers
 
 - **My own entries** is always the first choice and needs no service. Choosing another source never touches them, so switching back finds them all.
 - Until something is chosen the page shows the choice in place of its blocks. It is changed later in Page settings, or from chat (`page_change` with `source`).
+- A `pick` source takes `where` like an entries source, so upcoming bills are `money` with `date` `upcoming` and `category` `Bill`.
 - `state` reads on its own (`21.5 °C`, `closed`), so a page can show it alone; `reading` and `unit` are there for a chart. A money `amount` is drawn with its cents.
 - Rows from an extension or a service are held to the fields above. Anything else they carry is dropped before it reaches the page.
 - A `form`, and `set` and `delete` actions, work on the person's own entries and are not drawn over another source.
@@ -121,6 +139,8 @@ A row from the page's own entries opens to edit, and can always be deleted (with
 **Clear ticked** (`"clearTicked": true` on a `checklist`) is one button under the list, there only while a row is ticked. It removes every ticked row of the checklist's source, rows past its `limit` or not yet drawn included (during a search, only matching rows), says how many and offers Undo. It goes through the same offline queue as any delete. A card has no button.
 
 **Starting values** (`start` on a field): `"today"` on a `date`, `"now"` on a `datetime`, or one of its own `options` on a `choice`. Anything else is refused. A `form` and the Add sheet open on it and the person can change it; an existing entry is never touched, and entries added from chat get no starting values. A form is not added on starting values nobody touched, unless every field it has starts on one.
+
+**Read time** needs nothing in the file. A page showing rows from anywhere but its own entries says once, above its blocks, when they were read (`Read 12 Jan, 3:04 pm`, in the person's time zone). A reused answer keeps the time of the original read, and with several sources it is the oldest on screen. When a refresh cannot be made and a kept copy is shown, the line starts `Offline.` or `Could not refresh.`. A source that fails shows its reason and Retry instead of rows, and adds no time. A card counts only the block it draws.
 
 A page is drawn full, as a side pane, as a tab or as a card; a card shows the one block that says most at a glance (a figure first, plain text last).
 

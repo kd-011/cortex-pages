@@ -32,12 +32,23 @@ export type PageParam = string | number | boolean;
 /** A kind of data a page may ask for without naming who has it. */
 export type DataKind = 'money' | 'health' | 'meals' | 'home' | 'printers' | 'watchlist';
 
+/** A day or days a date field can be asked for, counted as the person does. */
+export type DateWord = 'upcoming' | 'past' | 'this-week';
+
+/** One condition on a source's rows. */
+export type PageCondition =
+  | { field: string; equals: PageParam; when?: never }
+  | { field: string; when: DateWord; equals?: never };
+
+/** A source's filter: one condition, or a list holding one of each kind. */
+export type PageWhere = PageCondition | PageCondition[];
+
 /** Where a block gets its data. */
 export type PageSource =
   | {
       id: string;
       kind: 'entries';
-      where?: { field: string; equals: PageParam };
+      where?: PageWhere;
       sort?: { field: string; dir: 'asc' | 'desc' };
       limit?: number;
     }
@@ -46,7 +57,7 @@ export type PageSource =
       /** The person says where it comes from: their own entries, an extension or a service. */
       kind: 'pick';
       data: DataKind;
-      where?: { field: string; equals: PageParam };
+      where?: PageWhere;
       sort?: { field: string; dir: 'asc' | 'desc' };
       limit?: number;
     }
@@ -165,6 +176,7 @@ export const PAGE_FORMAT: 1;
 export const MAX_PAGE_CHARS: number;
 export const MAX_IMAGE_CHARS: number;
 export const SEARCHED_TYPES: string[];
+export const DATE_WORDS: DateWord[];
 export const DATA_KINDS: Record<DataKind, { label: string; fields: PageField[]; actions: string[] }>; // prettier-ignore
 export function pickedKind(page: PageFile): DataKind | null;
 export function pageFields(page: PageFile): PageField[];

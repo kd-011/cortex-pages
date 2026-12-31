@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "health",
+  "name": "Health",
+  "icon": "dumbbell",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Weight, steps and sleep over time.",
+  "sources": [
+    {
+      "id": "weight",
+      "kind": "pick",
+      "data": "health",
+      "where": {
+        "field": "measure",
+        "equals": "Weight"
+      },
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    },
+    {
+      "id": "steps",
+      "kind": "pick",
+      "data": "health",
+      "where": {
+        "field": "measure",
+        "equals": "Steps"
+      },
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    },
+    {
+      "id": "sleep",
+      "kind": "pick",
+      "data": "health",
+      "where": {
+        "field": "measure",
+        "equals": "Sleep"
+      },
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    },
+    {
+      "id": "all",
+      "kind": "pick",
+      "data": "health",
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Weight",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "weight",
+              "label": "Latest weight",
+              "value": "value",
+              "aggregate": "first"
+            },
+            {
+              "type": "chart",
+              "source": "weight",
+              "kind": "line",
+              "x": "date",
+              "y": "value"
+            },
+            {
+              "type": "list",
+              "source": "weight",
+              "title": "date",
+              "subtitle": "unit",
+              "meta": "value"
+            },
+            {
+              "type": "text",
+              "text": "Shows the measure Weight. The chart adds readings from the same day."
+            }
+          ]
+        },
+        {
+          "title": "Activity",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "steps",
+              "label": "Latest steps",
+              "value": "value",
+              "aggregate": "first"
+            },
+            {
+              "type": "chart",
+              "source": "steps",
+              "kind": "line",
+              "x": "date",
+              "y": "value"
+            },
+            {
+              "type": "list",
+              "source": "steps",
+              "title": "date",
+              "subtitle": "unit",
+              "meta": "value"
+            },
+            {
+              "type": "text",
+              "text": "Shows the measure Steps. The chart adds readings from the same day."
+            }
+          ]
+        },
+        {
+          "title": "Sleep",
+          "blocks": [
+            {
+              "type": "figure",
+              "source": "sleep",
+              "label": "Latest sleep",
+              "value": "value",
+              "aggregate": "first"
+            },
+            {
+              "type": "chart",
+              "source": "sleep",
+              "kind": "line",
+              "x": "date",
+              "y": "value"
+            },
+            {
+              "type": "list",
+              "source": "sleep",
+              "title": "date",
+              "subtitle": "unit",
+              "meta": "value"
+            },
+            {
+              "type": "text",
+              "text": "Shows the measure Sleep. The chart adds readings from the same day."
+            }
+          ]
+        },
+        {
+          "title": "All",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "all",
+              "title": "measure",
+              "subtitle": "date",
+              "meta": "value"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

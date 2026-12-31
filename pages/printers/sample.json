@@ -1,0 +1,41 @@
+{
+  "invented": true,
+  "sources": {
+    "all": [
+      {
+        "name": "Big printer",
+        "state": "printing",
+        "job": "plant-pot",
+        "progress": 42,
+        "minutesLeft": 90
+      },
+      {
+        "name": "Small printer",
+        "state": "printing",
+        "job": "cable-clip x8",
+        "progress": 88,
+        "minutesLeft": 12
+      },
+      {
+        "name": "Old printer",
+        "state": "idle"
+      }
+    ],
+    "printing": [
+      {
+        "name": "Big printer",
+        "state": "printing",
+        "job": "plant-pot",
+        "progress": 42,
+        "minutesLeft": 90
+      },
+      {
+        "name": "Small printer",
+        "state": "printing",
+        "job": "cable-clip x8",
+        "progress": 88,
+        "minutesLeft": 12
+      }
+    ]
+  }
+}
