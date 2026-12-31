@@ -78,6 +78,21 @@ describe('the six pick-a-source pages', () => {
     assert.ok(shown(recent).includes('amount'));
   });
 
+  test('Money never adds rows together: a balance is a snapshot, so two of one account are not a sum', () => {
+    const page = pageOf('money');
+    assert.deepEqual(blocksOf(page, 'chart'), []);
+    assert.deepEqual(blocksOf(page, 'figure').filter((b) => b.aggregate === 'sum'), []);
+  });
+
+  test('Health says that a chart adds readings from the same day, and its figures claim one reading', () => {
+    const page = pageOf('health');
+    const [{ tabs }] = blocksOf(page, 'tabs');
+    for (const t of tabs.filter((t) => t.blocks.some((b) => b.type === 'chart'))) {
+      assert.ok(t.blocks.some((b) => b.type === 'text' && /same day/.test(b.text)), t.title);
+      assert.match(t.blocks.find((b) => b.type === 'figure').label, /^Latest /);
+    }
+  });
+
   test('Health charts weight, activity and sleep over time', () => {
     const page = pageOf('health');
     const charts = blocksOf(page, 'chart');
