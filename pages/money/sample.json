@@ -1,0 +1,95 @@
+{
+  "invented": true,
+  "sources": {
+    "all": [
+      {
+        "date": "2027-01-13",
+        "name": "Rent",
+        "amount": -480,
+        "category": "Bill"
+      },
+      {
+        "date": "2027-01-06",
+        "name": "Phone plan",
+        "amount": -35,
+        "category": "Bill"
+      },
+      {
+        "date": "2027-01-04",
+        "name": "Power",
+        "amount": -142.6,
+        "category": "Bill"
+      },
+      {
+        "date": "2027-01-01",
+        "name": "Everyday account",
+        "amount": 1864.2,
+        "category": "Balance"
+      },
+      {
+        "date": "2027-01-01",
+        "name": "Savings",
+        "amount": 5200,
+        "category": "Balance"
+      },
+      {
+        "date": "2027-01-01",
+        "name": "Greengrocer",
+        "amount": -34.2,
+        "category": "Groceries"
+      },
+      {
+        "date": "2026-12-31",
+        "name": "Corner cafe",
+        "amount": -9.5,
+        "category": "Eating out"
+      },
+      {
+        "date": "2026-12-30",
+        "name": "Supermarket",
+        "amount": -87.45,
+        "category": "Groceries"
+      },
+      {
+        "date": "2026-12-29",
+        "name": "Bus pass",
+        "amount": -20,
+        "category": "Transport"
+      }
+    ],
+    "balances": [
+      {
+        "date": "2027-01-01",
+        "name": "Everyday account",
+        "amount": 1864.2,
+        "category": "Balance"
+      },
+      {
+        "date": "2027-01-01",
+        "name": "Savings",
+        "amount": 5200,
+        "category": "Balance"
+      }
+    ],
+    "bills": [
+      {
+        "date": "2027-01-04",
+        "name": "Power",
+        "amount": -142.6,
+        "category": "Bill"
+      },
+      {
+        "date": "2027-01-06",
+        "name": "Phone plan",
+        "amount": -35,
+        "category": "Bill"
+      },
+      {
+        "date": "2027-01-13",
+        "name": "Rent",
+        "amount": -480,
+        "category": "Bill"
+      }
+    ]
+  }
+}

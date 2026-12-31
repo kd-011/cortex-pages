@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "watchlist",
+  "name": "Watchlist",
+  "icon": "play",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Films and shows to watch, the ones you are on, and what you have seen.",
+  "search": true,
+  "sources": [
+    {
+      "id": "towatch",
+      "kind": "pick",
+      "data": "watchlist",
+      "where": {
+        "field": "status",
+        "equals": "To watch"
+      }
+    },
+    {
+      "id": "watching",
+      "kind": "pick",
+      "data": "watchlist",
+      "where": {
+        "field": "status",
+        "equals": "Watching"
+      }
+    },
+    {
+      "id": "seen",
+      "kind": "pick",
+      "data": "watchlist",
+      "where": {
+        "field": "status",
+        "equals": "Watched"
+      }
+    },
+    {
+      "id": "all",
+      "kind": "pick",
+      "data": "watchlist",
+      "sort": {
+        "field": "title",
+        "dir": "asc"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "start",
+      "label": "Start watching",
+      "kind": "set",
+      "field": "status",
+      "value": "Watching"
+    },
+    {
+      "id": "finish",
+      "label": "Seen it",
+      "kind": "set",
+      "field": "status",
+      "value": "Watched"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "To watch",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "towatch",
+              "title": "title",
+              "subtitle": "kind",
+              "actions": [
+                "start",
+                "finish"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Watching",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "watching",
+              "title": "title",
+              "subtitle": "kind",
+              "actions": [
+                "finish"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Seen",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "seen",
+              "title": "title",
+              "subtitle": "kind",
+              "meta": "rating"
+            }
+          ]
+        },
+        {
+          "title": "All",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "all",
+              "title": "title",
+              "subtitle": "status",
+              "meta": "kind",
+              "actions": [
+                "start",
+                "finish"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

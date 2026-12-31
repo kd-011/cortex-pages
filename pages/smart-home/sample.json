@@ -1,0 +1,63 @@
+{
+  "invented": true,
+  "sources": {
+    "all": [
+      {
+        "name": "Kitchen",
+        "kind": "light",
+        "state": "on"
+      },
+      {
+        "name": "Hall",
+        "kind": "light",
+        "state": "off"
+      },
+      {
+        "name": "Porch",
+        "kind": "light",
+        "state": "off"
+      },
+      {
+        "name": "Fan heater",
+        "kind": "switch",
+        "state": "on"
+      },
+      {
+        "name": "Front door",
+        "kind": "lock",
+        "state": "locked"
+      },
+      {
+        "name": "Back door",
+        "kind": "door",
+        "state": "closed"
+      },
+      {
+        "name": "Bedroom",
+        "kind": "temperature",
+        "state": "18.2 °C",
+        "reading": 18.2,
+        "unit": "°C"
+      },
+      {
+        "name": "Lounge",
+        "kind": "temperature",
+        "state": "21.5 °C",
+        "reading": 21.5,
+        "unit": "°C"
+      }
+    ],
+    "on": [
+      {
+        "name": "Kitchen",
+        "kind": "light",
+        "state": "on"
+      },
+      {
+        "name": "Fan heater",
+        "kind": "switch",
+        "state": "on"
+      }
+    ]
+  }
+}

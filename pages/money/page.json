@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "id": "money",
+  "name": "Money",
+  "icon": "wallet",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Balances, recent spending and the bills coming up.",
+  "search": true,
+  "sources": [
+    {
+      "id": "all",
+      "kind": "pick",
+      "data": "money",
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    },
+    {
+      "id": "balances",
+      "kind": "pick",
+      "data": "money",
+      "where": {
+        "field": "category",
+        "equals": "Balance"
+      },
+      "sort": {
+        "field": "date",
+        "dir": "desc"
+      }
+    },
+    {
+      "id": "bills",
+      "kind": "pick",
+      "data": "money",
+      "where": {
+        "field": "category",
+        "equals": "Bill"
+      },
+      "sort": {
+        "field": "date",
+        "dir": "asc"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Recent",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "all",
+              "title": "name",
+              "subtitle": "date",
+              "meta": "amount"
+            }
+          ]
+        },
+        {
+          "title": "Bills",
+          "blocks": [
+            {
+              "type": "countdown",
+              "source": "bills",
+              "date": "date",
+              "title": "name"
+            },
+            {
+              "type": "text",
+              "text": "Shows anything with the category Bill."
+            }
+          ]
+        },
+        {
+          "title": "Balances",
+          "blocks": [
+            {
+              "type": "list",
+              "source": "balances",
+              "title": "name",
+              "subtitle": "date",
+              "meta": "amount"
+            },
+            {
+              "type": "text",
+              "text": "Shows anything with the category Balance."
+            }
+          ]
+        },
+        {
+          "title": "Totals",
+          "blocks": [
+            {
+              "type": "chart",
+              "source": "all",
+              "kind": "bar",
+              "x": "category",
+              "y": "amount"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

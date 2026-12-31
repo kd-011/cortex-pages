@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "id": "smart-home",
+  "name": "Smart home",
+  "icon": "plug",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "What is on, what is shut and how warm it is, with switches where they work.",
+  "sources": [
+    {
+      "id": "all",
+      "kind": "pick",
+      "data": "home"
+    },
+    {
+      "id": "on",
+      "kind": "pick",
+      "data": "home",
+      "where": {
+        "field": "state",
+        "equals": "on"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "on",
+      "label": "Turn on",
+      "kind": "run",
+      "action": "on"
+    },
+    {
+      "id": "off",
+      "label": "Turn off",
+      "kind": "run",
+      "action": "off"
+    },
+    {
+      "id": "seton",
+      "label": "Mark as on",
+      "kind": "set",
+      "field": "state",
+      "value": "on"
+    },
+    {
+      "id": "setoff",
+      "label": "Mark as off",
+      "kind": "set",
+      "field": "state",
+      "value": "off"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "source": "on",
+      "label": "On now",
+      "aggregate": "count"
+    },
+    {
+      "type": "status",
+      "source": "all",
+      "title": "name",
+      "state": "state",
+      "detail": "kind",
+      "actions": [
+        "on",
+        "off",
+        "seton",
+        "setoff"
+      ]
+    }
+  ]
+}

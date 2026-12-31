@@ -1,0 +1,89 @@
+{
+  "invented": true,
+  "sources": {
+    "towatch": [
+      {
+        "title": "The Long Reef",
+        "kind": "Series",
+        "status": "To watch",
+        "year": 2025
+      },
+      {
+        "title": "Paper Boats",
+        "kind": "Film",
+        "status": "To watch",
+        "year": 2019
+      },
+      {
+        "title": "Second Winter",
+        "kind": "Film",
+        "status": "To watch",
+        "year": 2023
+      }
+    ],
+    "watching": [
+      {
+        "title": "Night Train North",
+        "kind": "Series",
+        "status": "Watching",
+        "year": 2024
+      }
+    ],
+    "seen": [
+      {
+        "title": "The Lamplighter",
+        "kind": "Film",
+        "status": "Watched",
+        "rating": 8,
+        "year": 2016
+      },
+      {
+        "title": "Salt Roads",
+        "kind": "Film",
+        "status": "Watched",
+        "rating": 6,
+        "year": 2021
+      }
+    ],
+    "all": [
+      {
+        "title": "Night Train North",
+        "kind": "Series",
+        "status": "Watching",
+        "year": 2024
+      },
+      {
+        "title": "Paper Boats",
+        "kind": "Film",
+        "status": "To watch",
+        "year": 2019
+      },
+      {
+        "title": "Salt Roads",
+        "kind": "Film",
+        "status": "Watched",
+        "rating": 6,
+        "year": 2021
+      },
+      {
+        "title": "Second Winter",
+        "kind": "Film",
+        "status": "To watch",
+        "year": 2023
+      },
+      {
+        "title": "The Lamplighter",
+        "kind": "Film",
+        "status": "Watched",
+        "rating": 8,
+        "year": 2016
+      },
+      {
+        "title": "The Long Reef",
+        "kind": "Series",
+        "status": "To watch",
+        "year": 2025
+      }
+    ]
+  }
+}

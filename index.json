@@ -80,6 +80,34 @@
       ]
     },
     {
+      "id": "health",
+      "path": "pages/health",
+      "name": "Health",
+      "icon": "dumbbell",
+      "summary": "Weight, steps and sleep over time.",
+      "category": "pick-a-source",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "pick:health"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:c592c23e94aefe8034fc51509861f5d0197fac79c5a6357660c2324025e93f30",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
       "id": "journal",
       "path": "pages/journal",
       "name": "Journal",
@@ -106,6 +134,62 @@
       ]
     },
     {
+      "id": "meals",
+      "path": "pages/meals",
+      "name": "Meals",
+      "icon": "utensils",
+      "summary": "What is for dinner this week, and every meal you know how to make.",
+      "category": "pick-a-source",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "pick:meals"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:b581da55b6c4b7842439952502b9e92d1a7be649574b9da7c86c9dbb25d33476",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "money",
+      "path": "pages/money",
+      "name": "Money",
+      "icon": "wallet",
+      "summary": "Balances, recent spending and the bills coming up.",
+      "category": "pick-a-source",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "pick:money"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:31d75e159e0ef98df7f94e0dd704d235f98540ca0c68b52d52f884d4ed0d2b40",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
       "id": "notes",
       "path": "pages/notes",
       "name": "Notes",
@@ -123,6 +207,34 @@
         "actions": []
       },
       "hash": "sha256:ab6eaf83984565b2e47223e0b1b9b7aa263d2e77b505063b6e2e010805453b81",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "printers",
+      "path": "pages/printers",
+      "name": "3D printers",
+      "icon": "printer",
+      "summary": "What each printer is making, how far along it is and the time left.",
+      "category": "pick-a-source",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "pick:printers"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:6cdd51b5f3b18a857913b31f0a0d8818553a14611058169b5306b366292f58c4",
       "files": [
         "listing.json",
         "page.json",
@@ -175,6 +287,65 @@
         "actions": []
       },
       "hash": "sha256:af0efaaef304cacafddccb58c0637ee1c5d4276d8deae6d80faecb225aa175e1",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "smart-home",
+      "path": "pages/smart-home",
+      "name": "Smart home",
+      "icon": "plug",
+      "summary": "What is on, what is shut and how warm it is, with switches where they work.",
+      "category": "pick-a-source",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "pick:home"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": [
+          "run:home:off",
+          "run:home:on"
+        ]
+      },
+      "hash": "sha256:4f7e77b4d74a850bfa8a6b01c1dbc2b5477a32d32024bbc57e9fdbb385785a51",
+      "files": [
+        "listing.json",
+        "page.json",
+        "preview-desktop.png",
+        "preview-phone.png",
+        "sample.json"
+      ]
+    },
+    {
+      "id": "watchlist",
+      "path": "pages/watchlist",
+      "name": "Watchlist",
+      "icon": "play",
+      "summary": "Films and shows to watch, the ones you are on, and what you have seen.",
+      "category": "pick-a-source",
+      "kind": "described",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "reads": [
+          "pick:watchlist"
+        ],
+        "hosts": [],
+        "sends": [],
+        "actions": []
+      },
+      "hash": "sha256:97d620a4c84886926a32308c9cb34d97d985305cc6ae88b34ddcf93b9411fb3d",
       "files": [
         "listing.json",
         "page.json",

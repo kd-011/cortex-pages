@@ -1,0 +1,313 @@
+{
+  "invented": true,
+  "sources": {
+    "weight": [
+      {
+        "date": "2027-01-01",
+        "measure": "Weight",
+        "value": 71.2,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-30",
+        "measure": "Weight",
+        "value": 71.4,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-28",
+        "measure": "Weight",
+        "value": 71.9,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-26",
+        "measure": "Weight",
+        "value": 71.7,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-24",
+        "measure": "Weight",
+        "value": 72.3,
+        "unit": "kg"
+      }
+    ],
+    "steps": [
+      {
+        "date": "2027-01-01",
+        "measure": "Steps",
+        "value": 8120,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-31",
+        "measure": "Steps",
+        "value": 6400,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-30",
+        "measure": "Steps",
+        "value": 9950,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-29",
+        "measure": "Steps",
+        "value": 4210,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-28",
+        "measure": "Steps",
+        "value": 7300,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-27",
+        "measure": "Steps",
+        "value": 10240,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-26",
+        "measure": "Steps",
+        "value": 5880,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-25",
+        "measure": "Steps",
+        "value": 6900,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-24",
+        "measure": "Steps",
+        "value": 8450,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-23",
+        "measure": "Steps",
+        "value": 7010,
+        "unit": "steps"
+      }
+    ],
+    "sleep": [
+      {
+        "date": "2027-01-01",
+        "measure": "Sleep",
+        "value": 7.5,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-31",
+        "measure": "Sleep",
+        "value": 6.8,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-30",
+        "measure": "Sleep",
+        "value": 8.1,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-29",
+        "measure": "Sleep",
+        "value": 7.2,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-28",
+        "measure": "Sleep",
+        "value": 6.4,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-27",
+        "measure": "Sleep",
+        "value": 7.9,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-26",
+        "measure": "Sleep",
+        "value": 8.3,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-25",
+        "measure": "Sleep",
+        "value": 7,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-24",
+        "measure": "Sleep",
+        "value": 6.9,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-23",
+        "measure": "Sleep",
+        "value": 7.6,
+        "unit": "h"
+      }
+    ],
+    "all": [
+      {
+        "date": "2027-01-01",
+        "measure": "Weight",
+        "value": 71.2,
+        "unit": "kg"
+      },
+      {
+        "date": "2027-01-01",
+        "measure": "Steps",
+        "value": 8120,
+        "unit": "steps"
+      },
+      {
+        "date": "2027-01-01",
+        "measure": "Sleep",
+        "value": 7.5,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-31",
+        "measure": "Steps",
+        "value": 6400,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-31",
+        "measure": "Sleep",
+        "value": 6.8,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-30",
+        "measure": "Weight",
+        "value": 71.4,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-30",
+        "measure": "Steps",
+        "value": 9950,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-30",
+        "measure": "Sleep",
+        "value": 8.1,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-29",
+        "measure": "Steps",
+        "value": 4210,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-29",
+        "measure": "Sleep",
+        "value": 7.2,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-28",
+        "measure": "Weight",
+        "value": 71.9,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-28",
+        "measure": "Steps",
+        "value": 7300,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-28",
+        "measure": "Sleep",
+        "value": 6.4,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-27",
+        "measure": "Steps",
+        "value": 10240,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-27",
+        "measure": "Sleep",
+        "value": 7.9,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-26",
+        "measure": "Weight",
+        "value": 71.7,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-26",
+        "measure": "Steps",
+        "value": 5880,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-26",
+        "measure": "Sleep",
+        "value": 8.3,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-25",
+        "measure": "Steps",
+        "value": 6900,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-25",
+        "measure": "Sleep",
+        "value": 7,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-24",
+        "measure": "Weight",
+        "value": 72.3,
+        "unit": "kg"
+      },
+      {
+        "date": "2026-12-24",
+        "measure": "Steps",
+        "value": 8450,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-24",
+        "measure": "Sleep",
+        "value": 6.9,
+        "unit": "h"
+      },
+      {
+        "date": "2026-12-23",
+        "measure": "Steps",
+        "value": 7010,
+        "unit": "steps"
+      },
+      {
+        "date": "2026-12-23",
+        "measure": "Sleep",
+        "value": 7.6,
+        "unit": "h"
+      }
+    ]
+  }
+}

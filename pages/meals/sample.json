@@ -1,0 +1,91 @@
+{
+  "invented": true,
+  "sources": {
+    "plan": [
+      {
+        "name": "Lentil soup",
+        "date": "2027-01-01",
+        "meal": "Dinner",
+        "minutes": 35,
+        "serves": 4
+      },
+      {
+        "name": "Fish tacos",
+        "date": "2027-01-02",
+        "meal": "Dinner",
+        "minutes": 25,
+        "serves": 4
+      },
+      {
+        "name": "Roast pumpkin salad",
+        "date": "2027-01-03",
+        "meal": "Lunch",
+        "minutes": 50,
+        "serves": 2
+      },
+      {
+        "name": "Mushroom risotto",
+        "date": "2027-01-04",
+        "meal": "Dinner",
+        "minutes": 45,
+        "serves": 4
+      },
+      {
+        "name": "Chilli beans",
+        "date": "2027-01-05",
+        "meal": "Dinner",
+        "minutes": 40,
+        "serves": 6
+      },
+      {
+        "name": "Banana pancakes",
+        "meal": "Breakfast",
+        "minutes": 20,
+        "serves": 3
+      }
+    ],
+    "all": [
+      {
+        "name": "Banana pancakes",
+        "meal": "Breakfast",
+        "minutes": 20,
+        "serves": 3
+      },
+      {
+        "name": "Chilli beans",
+        "date": "2027-01-05",
+        "meal": "Dinner",
+        "minutes": 40,
+        "serves": 6
+      },
+      {
+        "name": "Fish tacos",
+        "date": "2027-01-02",
+        "meal": "Dinner",
+        "minutes": 25,
+        "serves": 4
+      },
+      {
+        "name": "Lentil soup",
+        "date": "2027-01-01",
+        "meal": "Dinner",
+        "minutes": 35,
+        "serves": 4
+      },
+      {
+        "name": "Mushroom risotto",
+        "date": "2027-01-04",
+        "meal": "Dinner",
+        "minutes": 45,
+        "serves": 4
+      },
+      {
+        "name": "Roast pumpkin salad",
+        "date": "2027-01-03",
+        "meal": "Lunch",
+        "minutes": 50,
+        "serves": 2
+      }
+    ]
+  }
+}

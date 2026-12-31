@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "printers",
+  "name": "3D printers",
+  "icon": "printer",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "What each printer is making, how far along it is and the time left.",
+  "sources": [
+    {
+      "id": "all",
+      "kind": "pick",
+      "data": "printers"
+    },
+    {
+      "id": "printing",
+      "kind": "pick",
+      "data": "printers",
+      "where": {
+        "field": "state",
+        "equals": "printing"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "start",
+      "label": "Printing",
+      "kind": "set",
+      "field": "state",
+      "value": "printing"
+    },
+    {
+      "id": "finish",
+      "label": "Finished",
+      "kind": "set",
+      "field": "state",
+      "value": "finished"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "source": "printing",
+      "label": "Printing now",
+      "aggregate": "count"
+    },
+    {
+      "type": "table",
+      "source": "all",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Printer"
+        },
+        {
+          "field": "state",
+          "label": "State"
+        },
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "progress",
+          "label": "Percent done"
+        },
+        {
+          "field": "minutesLeft",
+          "label": "Minutes left"
+        }
+      ],
+      "actions": [
+        "start",
+        "finish"
+      ]
+    }
+  ]
+}
