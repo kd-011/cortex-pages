@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "backups",
+  "name": "Backups",
+  "icon": "archive",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Whether your backups ran, and whether the last test restore worked.",
+  "sources": [
+    {
+      "id": "backups",
+      "kind": "cortex",
+      "query": "backups"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "status",
+      "source": "backups",
+      "title": "name",
+      "state": "state",
+      "detail": "detail"
+    },
+    {
+      "type": "text",
+      "text": "Backup timers and the last test restore. Nothing here? Switch on Machine services in Settings, Features, then ask Cortex in chat to set up a backup. A hosted Cortex is backed up by its host and lists nothing."
+    }
+  ]
+}

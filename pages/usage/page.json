@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "usage",
+  "name": "Usage and limits",
+  "icon": "trends",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "How much of your Claude limits you have used, and what is left.",
+  "sources": [
+    {
+      "id": "usage",
+      "kind": "cortex",
+      "query": "usage"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "figure",
+      "source": "usage",
+      "label": "Fullest limit",
+      "value": "used",
+      "aggregate": "max",
+      "unit": "% used"
+    },
+    {
+      "type": "table",
+      "source": "usage",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Limit"
+        },
+        {
+          "field": "used",
+          "label": "% used"
+        },
+        {
+          "field": "left",
+          "label": "% left"
+        },
+        {
+          "field": "state",
+          "label": "State"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Your Claude plan limits. Nothing here until Claude Code has run on this Cortex and reported how much of them is used."
+    }
+  ]
+}

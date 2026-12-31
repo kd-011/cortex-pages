@@ -1,0 +1,39 @@
+{
+  "invented": true,
+  "sources": {
+    "bugs": [
+      {
+        "title": "Booking form returns a 500 on submit",
+        "app": "website",
+        "severity": "critical",
+        "count": 14,
+        "status": "new",
+        "last": "2027-01-01T02:11:00.000Z"
+      },
+      {
+        "title": "Photo upload times out on large files",
+        "app": "photos",
+        "severity": "high",
+        "count": 6,
+        "status": "fixing",
+        "last": "2026-12-31T21:40:00.000Z"
+      },
+      {
+        "title": "Search box loses focus after a refresh",
+        "app": "wiki",
+        "severity": "medium",
+        "count": 3,
+        "status": "acknowledged",
+        "last": "2026-12-30T09:05:00.000Z"
+      },
+      {
+        "title": "Old link to the price list is missing",
+        "app": "website",
+        "severity": "low",
+        "count": 1,
+        "status": "new",
+        "last": "2026-12-28T14:30:00.000Z"
+      }
+    ]
+  }
+}

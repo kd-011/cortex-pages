@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "uptime",
+  "name": "Uptime",
+  "icon": "status",
+  "version": "1.0.0",
+  "author": "Cortex",
+  "change": "First version",
+  "description": "Which of your sites are up, and how quickly they answer.",
+  "sources": [
+    {
+      "id": "uptime",
+      "kind": "cortex",
+      "query": "uptime"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tabs",
+      "tabs": [
+        {
+          "title": "Sites",
+          "blocks": [
+            {
+              "type": "status",
+              "source": "uptime",
+              "title": "name",
+              "state": "state",
+              "detail": "group"
+            }
+          ]
+        },
+        {
+          "title": "Answer time",
+          "blocks": [
+            {
+              "type": "section",
+              "title": "Milliseconds",
+              "blocks": [
+                {
+                  "type": "chart",
+                  "source": "uptime",
+                  "kind": "bar",
+                  "x": "name",
+                  "y": "ms"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Checks the sites in your sites register. Nothing here? Switch on Sites register in Settings, Features, then ask Cortex in chat to add a site."
+    }
+  ]
+}

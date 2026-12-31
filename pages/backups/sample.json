@@ -1,0 +1,28 @@
+{
+  "invented": true,
+  "sources": {
+    "backups": [
+      {
+        "name": "Nightly database backup",
+        "state": "ok",
+        "next": "2027-01-01T18:00:00.000Z"
+      },
+      {
+        "name": "Photo backup to the second drive",
+        "state": "ok",
+        "next": "2027-01-02T19:00:00.000Z"
+      },
+      {
+        "name": "Weekly offsite backup",
+        "state": "failed",
+        "next": "2027-01-03T17:00:00.000Z"
+      },
+      {
+        "name": "Test restore",
+        "state": "ok",
+        "detail": "restore drill passed 3d ago (240 MB in 41s)",
+        "last": "2026-12-29T03:00:00.000Z"
+      }
+    ]
+  }
+}
