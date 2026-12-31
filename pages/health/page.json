@@ -67,7 +67,7 @@
             {
               "type": "figure",
               "source": "weight",
-              "label": "Weight now",
+              "label": "Latest weight",
               "value": "value",
               "aggregate": "first"
             },
@@ -87,7 +87,7 @@
             },
             {
               "type": "text",
-              "text": "Shows the measure Weight."
+              "text": "Shows the measure Weight. The chart adds readings from the same day."
             }
           ]
         },
@@ -97,7 +97,7 @@
             {
               "type": "figure",
               "source": "steps",
-              "label": "Steps, last day",
+              "label": "Latest steps",
               "value": "value",
               "aggregate": "first"
             },
@@ -117,7 +117,7 @@
             },
             {
               "type": "text",
-              "text": "Shows the measure Steps."
+              "text": "Shows the measure Steps. The chart adds readings from the same day."
             }
           ]
         },
@@ -127,7 +127,7 @@
             {
               "type": "figure",
               "source": "sleep",
-              "label": "Sleep, last night",
+              "label": "Latest sleep",
               "value": "value",
               "aggregate": "first"
             },
@@ -147,7 +147,7 @@
             },
             {
               "type": "text",
-              "text": "Shows the measure Sleep."
+              "text": "Shows the measure Sleep. The chart adds readings from the same day."
             }
           ]
         },

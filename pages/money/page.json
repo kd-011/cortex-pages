@@ -97,18 +97,6 @@
               "text": "Shows anything with the category Balance."
             }
           ]
-        },
-        {
-          "title": "Totals",
-          "blocks": [
-            {
-              "type": "chart",
-              "source": "all",
-              "kind": "bar",
-              "x": "category",
-              "y": "amount"
-            }
-          ]
         }
       ]
     }
