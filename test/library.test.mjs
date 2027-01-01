@@ -46,6 +46,23 @@ const setupCard = (extra = {}) => ({
 });
 const setupErrors = (extra) => errorsOf([json('setup.json', setupCard(extra))], 'travel', 'setups');
 
+/** The card of a made-up page that runs code. None is ever published from here. */
+const codeCard = (over = {}) => ({
+  format: 1,
+  id: 'tidepool',
+  name: 'Tide pool',
+  icon: 'chart',
+  summary: 'Tides for the beaches you follow.',
+  category: 'daily',
+  author: 'you',
+  version: '1.0.0',
+  change: 'First version',
+  repo: 'https://github.com/example/tidepool',
+  commit: 'a1'.repeat(20),
+  ...over,
+});
+const codeErrors = (over, id = 'tidepool') => errorsOf([json('code.json', codeCard(over))], id, 'code');
+
 /** A page that reads one public address, for the host and sample rules. */
 const remote = (over = {}) => ({
   hosts: ['api.example.com'],
@@ -94,6 +111,16 @@ describe('a folder', () => {
     assert.deepEqual(out.ok ? [] : out.errors, []);
     assert.deepEqual(out.entry.pages, ['packing-list']);
     assert.equal(out.entry.path, 'setups/travel');
+  });
+
+  test('a code page is a card naming its repository and commit', () => {
+    const out = check([json('code.json', codeCard())], 'tidepool', 'code');
+    assert.deepEqual(out.ok ? [] : out.errors, []);
+    assert.deepEqual(Object.keys(out.entry), ['id', 'path', 'name', 'icon', 'summary', 'category', 'kind', 'author', 'version', 'change', 'repo', 'commit', 'hash', 'files']); // prettier-ignore
+    assert.equal(out.entry.path, 'code/tidepool');
+    assert.equal(out.entry.kind, 'code');
+    assert.equal(out.entry.repo, 'https://github.com/example/tidepool');
+    assert.equal(out.entry.commit, 'a1'.repeat(20));
   });
 
   test('the hash follows the content, not the order files are read in', () => {
@@ -164,6 +191,20 @@ describe('bad examples each fail for their own reason', () => {
     assert.match(setupErrors({ pages: ['../x'] }), /pages:/);
     assert.match(setupErrors({ version: '2' }), /version:/);
     assert.match(setupErrors({ summary: email }), /holds an email address/);
+  });
+
+  test('a bad code page', () => {
+    assert.match(codeErrors({ commit: 'main' }), /commit: a full commit hash/);
+    for (const commit of ['a1b2c3d', 'A1'.repeat(20), 'a1'.repeat(32), `${'a1'.repeat(20)}\n`, undefined])
+      assert.match(codeErrors({ commit }), /commit: a full commit hash/, commit);
+    for (const repo of ['http://github.com/example/tidepool', 'https://example.com/a/b', 'https://github.com/example/tidepool.git', 'https://github.com/example/../x', 'ssh://github.com/example/tidepool', 'https://github.com/example/tidepool/tree/main', 'https://github.com/example/tidepool?x', 'https://github.com/example/tidepool#x', 'https://github.com/example/tidepool\n', 'https://github.com.example.com/a/b', ['https://github.com/example/tidepool']]) // prettier-ignore
+      assert.match(codeErrors({ repo }), /repo: a GitHub repository/, repo);
+    assert.match(codeErrors({ trusted: true }), /trusted/);
+    assert.match(codeErrors({ id: 'other' }), /id: must be the folder name/);
+    assert.match(codeErrors({ id: 'tide-pool' }, 'tide-pool'), /lowercase letters and digits/);
+    // The code itself never enters the library.
+    const withCode = [json('code.json', codeCard()), file('index.mjs', 'export {};\n')];
+    assert.match(errorsOf(withCode, 'tidepool', 'code'), /index\.mjs/);
   });
 
   test('errors never repeat what was found', () => {
@@ -280,6 +321,85 @@ describe('the whole library', () => {
     assert.match(checkTree(head).out, /setups\/travel: names a page the library does not have/);
   });
 
+  const putCode = (root, over) =>
+    put(root, 'code/tidepool/code.json', `${JSON.stringify(codeCard(over), null, 2)}\n`);
+
+  test('code pages have a list of their own in the index, and only when there are any', () => {
+    const root = copy();
+    const index = () => JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'));
+    assert.deepEqual(Object.keys(index()), ['format', 'pages', 'setups']);
+    const before = index().pages;
+    putCode(root);
+    build(root);
+    assert.deepEqual(Object.keys(index()), ['format', 'pages', 'setups', 'code']);
+    assert.deepEqual(index().pages, before);
+    assert.deepEqual(index().code.map((c) => c.id), ['tidepool']);
+    const { ok, out } = checkTree(root, SAMPLES, '--submission');
+    assert.ok(ok, out);
+  });
+
+  test('a code page moved to another commit needs a higher version', () => {
+    const base = copy();
+    putCode(base);
+    build(base);
+    const next = { commit: 'b2'.repeat(20) };
+    const head = copy();
+    putCode(head, next);
+    build(head);
+    assert.match(checkTree(head, base).out, /code\/tidepool: changed without a higher version/);
+    putCode(head, { ...next, version: '1.1.0' });
+    build(head);
+    const fine = checkTree(head, base);
+    assert.ok(fine.ok, fine.out);
+  });
+
+  test('a code page is withdrawn through retired.json, and its id never comes back', () => {
+    const base = copy();
+    putCode(base);
+    build(base);
+    const head = copy();
+    assert.match(checkTree(head, base).out, /code\/tidepool: a published id cannot change or be removed/);
+    put(head, 'retired.json', '["code/tidepool"]\n');
+    const fine = checkTree(head, base);
+    assert.ok(fine.ok, fine.out);
+    putCode(head);
+    build(head);
+    assert.match(checkTree(head, base).out, /code\/tidepool: this id is retired/);
+  });
+
+  test('one id is never both a described page and a code page, now or retired', () => {
+    const root = copy();
+    cpSync(join(root, PAGE), join(root, 'pages/tidepool'), { recursive: true });
+    edit(root, 'pages/tidepool/page.json', (t) => t.replace('"id": "packing-list"', '"id": "tidepool"'));
+    build(root);
+    assert.ok(checkTree(root).ok);
+    putCode(root);
+    build(root);
+    assert.match(checkTree(root).out, /code\/tidepool: a described page has or had this id/);
+    rmSync(join(root, 'pages/tidepool'), { recursive: true });
+    build(root);
+    assert.ok(checkTree(root).ok);
+    put(root, 'retired.json', '["pages/tidepool"]\n');
+    assert.match(checkTree(root).out, /code\/tidepool: a described page has or had this id/);
+  });
+
+  test('a described page cannot take the id of a withdrawn code page', () => {
+    const root = copy();
+    edit(root, `${PAGE}/page.json`, (t) => t.replace('"id": "packing-list"', '"id": "tidepool"'));
+    cpSync(join(root, PAGE), join(root, 'pages/tidepool'), { recursive: true });
+    cpSync(join(SAMPLES, PAGE), join(root, PAGE), { recursive: true });
+    build(root);
+    put(root, 'retired.json', '["code/tidepool"]\n');
+    assert.match(checkTree(root).out, /pages\/tidepool: a code page has or had this id/);
+  });
+
+  test('a setup cannot name a code page', () => {
+    const root = copy();
+    putCode(root);
+    edit(root, 'setups/travel/setup.json', (t) => t.replace('packing-list', 'tidepool'));
+    assert.match(checkTree(root).out, /setups\/travel: names a page the library does not have/);
+  });
+
   test('links and stray files are refused', () => {
     const head = copy();
     symlinkSync('/etc/hostname', join(head, `${PAGE}/link.json`));
@@ -338,6 +458,8 @@ describe('the validator copy', () => {
     const dir = temp();
     for (const name of ['pageFile.mjs', 'pageFile.d.mts'])
       put(dir, `apps/web/lib/pages/${name}`, readFileSync(join(ROOT, 'lib', name), 'utf8') + text);
+    // Cortex keeps its copy of the library rules under another name.
+    put(dir, 'apps/web/lib/pages/pageLibraryCheck.mjs', readFileSync(join(ROOT, 'lib/library.mjs'), 'utf8') + text); // prettier-ignore
     return dir;
   };
 
@@ -347,6 +469,7 @@ describe('the validator copy', () => {
     const differs = run('check-validator.mjs', source('// newer\n'));
     assert.equal(differs.status, 1);
     assert.match(differs.out, /pageFile\.mjs differs/);
+    assert.match(differs.out, /library\.mjs differs/);
     const none = run('check-validator.mjs', temp());
     assert.equal(none.status, 2);
     assert.match(none.out, /not found/);
@@ -426,5 +549,33 @@ describe('the workflow', () => {
     assert.match(evil.out, /scripts\/check\.mjs: outside the page's own folder/);
     assert.match(evil.out, /changed without a higher version/);
     assert.throws(() => readFileSync(marker), /ENOENT/);
+  });
+
+  test('the fork job lets a code page bring nothing but its card', () => {
+    const addCard = (root) => {
+      put(root, 'code/tidepool/code.json', `${JSON.stringify(codeCard(), null, 2)}\n`);
+      build(root);
+    };
+    const good = forkRun(addCard);
+    assert.ok(good.ok, good.out);
+    /** A submodule: git lists it, and a checkout shows only an empty folder. */
+    const submodule = (root, path) => {
+      mkdirSync(join(root, path), { recursive: true });
+      execFileSync('git', ['-C', root, 'update-index', '--add', '--cacheinfo', `160000,${'a1'.repeat(20)},${path}`]); // prettier-ignore
+    };
+    const inside = forkRun((root) => {
+      addCard(root);
+      put(root, 'code/tidepool/src/index.mjs', 'export {};\n');
+      submodule(root, 'code/tidepool/vendor');
+    });
+    assert.match(inside.out, /code\/tidepool: src: not part of a code page/);
+    assert.match(inside.out, /code\/tidepool: vendor: not part of a code page/);
+    const beside = forkRun((root) => {
+      addCard(root);
+      put(root, 'retired.json', '[]\n');
+      submodule(root, 'vendor');
+    });
+    assert.match(beside.out, /retired\.json: outside the page's own folder/);
+    assert.match(beside.out, /vendor: outside the page's own folder/);
   });
 });

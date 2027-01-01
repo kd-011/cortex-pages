@@ -21,17 +21,17 @@ if (values.submission && !base) throw new Error('--submission needs --base');
 const problems = [];
 const kinds = Object.keys(FILES);
 
-/** retired.json: ids withdrawn for good, as `pages/id` or `setups/id`. */
+/** retired.json: ids withdrawn for good, as `pages/id`, `setups/id` or `code/id`. */
 function retiredIn(dir) {
   const path = join(dir, 'retired.json');
   if (!lstatSync(path, { throwIfNoEntry: false })) return [];
   try {
     const list = JSON.parse(textOf(path));
-    if (Array.isArray(list) && list.every((p) => typeof p === 'string' && /^(?:pages|setups)\/[a-z][a-z0-9-]{1,39}$/.test(p))) return list; // prettier-ignore
+    if (Array.isArray(list) && list.every((p) => typeof p === 'string' && /^(?:pages|setups|code)\/[a-z][a-z0-9-]{1,39}$/.test(p))) return list; // prettier-ignore
   } catch {
     // Reported below with every other wrong shape.
   }
-  problems.push('retired.json: must be a list of "pages/id" or "setups/id"');
+  problems.push('retired.json: must be a list of "pages/id", "setups/id" or "code/id"');
   return [];
 }
 
@@ -48,15 +48,23 @@ for (const folder of library.folders) {
 const pages = new Set(library.folders.filter((f) => f.kind === 'pages').map((f) => f.id));
 for (const setup of entries.filter((e) => e.path.startsWith('setups/')))
   if (!setup.pages.every((id) => pages.has(id))) problems.push(`${setup.path}: names a page the library does not have`); // prettier-ignore
+// One id means one page for good: Cortex hides a code page whose id a described page has.
+const used = new Set([...library.folders.map((f) => f.path), ...retired]);
+for (const { kind, id, path } of library.folders) {
+  if (kind === 'code' && used.has(`pages/${id}`)) problems.push(`${path}: a described page has or had this id`); // prettier-ignore
+  if (kind === 'pages' && used.has(`code/${id}`)) problems.push(`${path}: a code page has or had this id`); // prettier-ignore
+}
 // An index can only be built from folders that all pass.
 if (entries.length === library.folders.length && textOf(join(root, 'index.json')) !== indexText(entries))
   problems.push('index.json: stale, run `node scripts/build-index.mjs`');
 
+/** The file of each kind of folder that states its version. */
+const CARDS = { pages: 'page.json', setups: 'setup.json', code: 'code.json' };
+
 /** The version a published folder states, or null when its card cannot be read. */
 function versionOf(folder) {
   try {
-    const name = folder.kind === 'pages' ? 'page.json' : 'setup.json';
-    return JSON.parse(folder.files.find((f) => f.path === name).bytes.toString('utf8')).version;
+    return JSON.parse(folder.files.find((f) => f.path === CARDS[folder.kind]).bytes.toString('utf8')).version;
   } catch {
     return null;
   }

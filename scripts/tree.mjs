@@ -13,7 +13,7 @@ const stat = (path) => lstatSync(path, { throwIfNoEntry: false });
 export const textOf = (path) => (stat(path)?.isFile() ? readFileSync(path, 'utf8') : null);
 
 /**
- * One entry of a page or setup folder. Only a file the folder may hold is read, and one past its
+ * One entry of a library folder. Only a file the folder may hold is read, and one past its
  * limit is stood in for, so it is refused without being loaded.
  */
 function fileIn(dir, name, kind) {
@@ -26,7 +26,7 @@ function fileIn(dir, name, kind) {
   return { path: name, bytes: found.size > max ? Buffer.alloc(max + 1) : readFileSync(full) };
 }
 
-/** The page and setup folders in a checkout, plus anything wrong with how they are laid out. */
+/** The page, setup and code page folders in a checkout, plus anything wrong with how they are laid out. */
 export function readLibrary(root) {
   const folders = [];
   const errors = [];
@@ -50,9 +50,12 @@ export function readLibrary(root) {
   return { folders, errors };
 }
 
-/** Every file in a checkout but git's own, as path to content, for telling two checkouts apart. */
+/** Every file and empty folder in a checkout but git's own, as path to content, for telling two checkouts apart. */
 export function snapshot(root, prefix = '', out = new Map()) {
-  for (const name of readdirSync(join(root, prefix))) {
+  const names = readdirSync(join(root, prefix));
+  // A submodule is checked out as an empty folder, with no file to notice it by.
+  if (prefix && !names.length) out.set(prefix.slice(0, -1), 'empty');
+  for (const name of names) {
     if (name === '.git') continue;
     const path = `${prefix}${name}`;
     const full = join(root, path);
