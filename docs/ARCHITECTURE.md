@@ -3,7 +3,7 @@ slug: cortex-pages-architecture
 name: Cortex pages architecture
 repo: .
 status: active
-last_verified: 2026-12-29
+last_verified: 2027-01-01
 ---
 
 # Cortex pages: how it is built
@@ -13,11 +13,11 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 ## Components
 
 - `lib/pageFile.mjs`: Cortex's check of a page file, copied unchanged. Types beside it in `pageFile.d.mts`. <!-- src: lib/pageFile.mjs:1-7 -->
-- `lib/library.mjs`: checks one page or setup folder and writes the index text. Pure: files arrive in memory. <!-- src: lib/library.mjs:1-7 -->
+- `lib/library.mjs`: checks one page, setup or code page folder and writes the index text. Pure: files arrive in memory. A copy of Cortex's `pageLibraryCheck.mjs`, byte for byte. <!-- src: lib/library.mjs:1-7 -->
 - `scripts/tree.mjs`: reads a checkout off disk without following links. <!-- src: scripts/tree.mjs -->
 - `scripts/check.mjs`: every check, including the ones that compare with a base checkout. <!-- src: scripts/check.mjs -->
 - `scripts/build-index.mjs`: writes `index.json`. <!-- src: scripts/build-index.mjs -->
-- `scripts/check-validator.mjs`: says whether the copied validator still matches Cortex's. <!-- src: scripts/check-validator.mjs -->
+- `scripts/check-validator.mjs`: says whether the copied checks still match Cortex's. <!-- src: scripts/check-validator.mjs -->
 - `.github/workflows/checks.yml`: runs the checks on forks' pull requests and on pushes to this repo. <!-- src: .github/workflows/checks.yml -->
 
 ## Data flow
@@ -30,9 +30,9 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 
 ## Storage
 
-- Pages live in `pages/<id>/` and starter setups in `setups/<id>/`. <!-- src: lib/library.mjs -->
-- `index.json` is `{ format, pages, setups }`. It is generated, sorted by id and holds no timestamp, so a stale one differs. <!-- src: lib/library.mjs, scripts/check.mjs -->
-- A page entry is `id`, `path`, `name`, `icon`, `summary`, `category`, `kind` (`described`), `author`, `version`, `change`, `access`, `hash`, `files`. A setup entry has `pages` in place of the page-only keys. <!-- src: lib/library.mjs, test/samples/index.json -->
+- Pages live in `pages/<id>/`, starter setups in `setups/<id>/` and the cards of pages that run code in `code/<id>/`. No code is kept here. <!-- src: lib/library.mjs -->
+- `index.json` is `{ format, pages, setups }`, plus `code` while there is a code page, so a reader that knows only pages never takes one for a described page. It is generated, sorted by id and holds no timestamp, so a stale one differs. <!-- src: lib/library.mjs, scripts/check.mjs -->
+- A page entry is `id`, `path`, `name`, `icon`, `summary`, `category`, `kind` (`described`), `author`, `version`, `change`, `access`, `hash`, `files`. A setup entry has `pages` in place of the page-only keys. A code page entry has `kind` `code`, with `repo` and `commit` in place of `access`. <!-- src: lib/library.mjs, test/samples/index.json -->
 - `access` is `reads`, `hosts`, `sends` and `actions`, derived from the page file, not claimed by its author. <!-- src: lib/pageFile.mjs, lib/library.mjs -->
 - `hash` is sha256 over each file's path, length and bytes in path order: for each, `path`, a zero byte, the length, a zero byte, then the bytes. Line endings are fixed to LF. <!-- src: lib/library.mjs, .gitattributes -->
 - `retired.json` lists withdrawn ids. It only grows. <!-- src: scripts/check.mjs, retired.json -->
