@@ -13,7 +13,7 @@ const stat = (path) => lstatSync(path, { throwIfNoEntry: false });
 export const textOf = (path) => (stat(path)?.isFile() ? readFileSync(path, 'utf8') : null);
 
 /**
- * One entry of a page or setup folder. Only a file the folder may hold is read, and one past its
+ * One entry of a library folder. Only a file the folder may hold is read, and one past its
  * limit is stood in for, so it is refused without being loaded.
  */
 function fileIn(dir, name, kind) {
@@ -26,7 +26,7 @@ function fileIn(dir, name, kind) {
   return { path: name, bytes: found.size > max ? Buffer.alloc(max + 1) : readFileSync(full) };
 }
 
-/** The page and setup folders in a checkout, plus anything wrong with how they are laid out. */
+/** The page, setup and code page folders in a checkout, plus anything wrong with how they are laid out. */
 export function readLibrary(root) {
   const folders = [];
   const errors = [];

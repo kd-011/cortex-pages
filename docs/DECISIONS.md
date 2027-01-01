@@ -2,6 +2,7 @@
 
 One bullet per decision, newest first. Entries are records: supersede, never delete.
 
+- 2027-01-01: A page that runs code is a card with a repository and a full commit, in its own `code/` folder and index list. Why: what people install is then exactly what was reviewed, no stranger's code sits in this repo, and a Cortex that knows only described pages never sees one.
 - 2027-01-01: The Cortex pages show no times: not when a limit resets, nor when a job or backup last or next runs. Why: a query gives them as ISO text in UTC and Cortex draws it as written, and its date blocks take the UTC day, which is a day out for part of every day. Costs' renewals are plain dates and are shown.
 - 2027-01-01: Uptime, Jobs and Backups have no figure, so their card is the list. Why: a page cannot filter or sort a query's rows, so a count would hide which one is down or failed.
 - 2027-01-01: Meals has no tabs: this week sits above every meal. Why: a connected service may send meals with no date, which the week leaves out, and a page that opened on an empty tab would look broken.
