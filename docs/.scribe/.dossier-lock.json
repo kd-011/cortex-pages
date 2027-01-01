@@ -9,12 +9,12 @@
           "specs": [
             "package.json#scripts.test"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "package.json#scripts.test": {
               "path": "package.json",
               "blob": "90f0a136337e7be5f72e24479012a3a6e278c58b",
-              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85",
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2",
               "jsonKey": {
                 "key": "scripts.test",
                 "hash": "718d1ec627682e885f999d73ced06047bf3f48b3",
@@ -29,12 +29,12 @@
           "specs": [
             "scripts/check.mjs:1-5"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402",
               "range": {
                 "start": 1,
                 "end": 5,
@@ -49,27 +49,27 @@
           "specs": [
             "scripts/build-index.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/build-index.mjs": {
               "path": "scripts/build-index.mjs",
               "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
-        "a20b3f924d50": {
-          "text": "Compare the validator with Cortex's: `node scripts/check-validator.mjs <cortex folder>`.",
+        "d41c606ca10b": {
+          "text": "Compare the copied checks with Cortex's: `node scripts/check-validator.mjs <cortex folder>`.",
           "line": 22,
           "specs": [
             "scripts/check-validator.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check-validator.mjs": {
               "path": "scripts/check-validator.mjs",
-              "blob": "1d9cfb1f5547e2ff22d5d3aa7c1bd55eedf6a6d0",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "73b0c9a32461b369e78556cabd99fee96a8e18ef",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -79,12 +79,12 @@
           "specs": [
             "package.json"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "package.json": {
               "path": "package.json",
               "blob": "90f0a136337e7be5f72e24479012a3a6e278c58b",
-              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -94,33 +94,33 @@
           "specs": [
             "package.json"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "package.json": {
               "path": "package.json",
               "blob": "90f0a136337e7be5f72e24479012a3a6e278c58b",
-              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
-        "942de038ec22": {
-          "text": "Never edit `lib/pageFile.mjs` or `lib/pageFile.d.mts` here: change them in Cortex and copy them over. Library-only rules go in `lib/library.mjs`.",
+        "6f3ae6fbc39e": {
+          "text": "Never edit `lib/pageFile.mjs`, `lib/pageFile.d.mts` or `lib/library.mjs` here: change them in Cortex and copy them over. Cortex keeps `library.mjs` as `pageL...",
           "line": 28,
           "specs": [
             "scripts/check-validator.mjs",
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check-validator.mjs": {
               "path": "scripts/check-validator.mjs",
-              "blob": "1d9cfb1f5547e2ff22d5d3aa7c1bd55eedf6a6d0",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "73b0c9a32461b369e78556cabd99fee96a8e18ef",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -131,22 +131,22 @@
             "lib/library.mjs:1-7",
             "test/library.test.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402",
               "range": {
                 "start": 1,
                 "end": 7,
-                "hash": "dbe814fd0ac3e17f5b49e8b43dc7831596119e62"
+                "hash": "c77a6cf07eb36c51fb5d73274fe30739469a3f4b"
               }
             },
             "test/library.test.mjs": {
               "path": "test/library.test.mjs",
-              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "blob": "d9230c2a35009f499d75d25a644857577886bf32",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -156,12 +156,12 @@
           "specs": [
             "test/library.test.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "test/library.test.mjs": {
               "path": "test/library.test.mjs",
-              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "blob": "d9230c2a35009f499d75d25a644857577886bf32",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -171,12 +171,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -186,12 +186,12 @@
           "specs": [
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -201,12 +201,12 @@
           "specs": [
             "test/library.test.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "test/library.test.mjs": {
               "path": "test/library.test.mjs",
-              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "blob": "d9230c2a35009f499d75d25a644857577886bf32",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -216,12 +216,12 @@
           "specs": [
             "scripts/check.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -231,12 +231,12 @@
           "specs": [
             "scripts/check.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -247,23 +247,44 @@
             "test/library.test.mjs",
             "scripts/build-index.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "test/library.test.mjs": {
               "path": "test/library.test.mjs",
-              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "blob": "d9230c2a35009f499d75d25a644857577886bf32",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "scripts/build-index.mjs": {
               "path": "scripts/build-index.mjs",
               "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
+            }
+          }
+        },
+        "d6edb10fe278": {
+          "text": "Never clone or run the repository a code page names as part of a check: the card is all the checks read.",
+          "line": 40,
+          "specs": [
+            "lib/library.mjs",
+            "scripts/check.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
+            },
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         }
       },
-      "pinnedAt": "2026-12-29T14:52:55.651Z",
-      "head": "b55141072313a2b186032e67025fbd2c549a3cc9"
+      "pinnedAt": "2027-01-01T05:30:08.002Z",
+      "head": "0121fd1d9996bb30683b03ed69a80060448e6402"
     },
     "cortex-pages-architecture": {
       "claims": {
@@ -273,12 +294,12 @@
           "specs": [
             "lib/pageFile.mjs:1-7"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/pageFile.mjs": {
               "path": "lib/pageFile.mjs",
-              "blob": "587120076ce11028460c1119e988e4d7cfdfb354",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "blob": "ffa6097c8a69f7e4f25bd03b07b1d6b2d390a9e1",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee",
               "range": {
                 "start": 1,
                 "end": 7,
@@ -287,22 +308,22 @@
             }
           }
         },
-        "8d1672def0eb": {
-          "text": "`lib/library.mjs`: checks one page or setup folder and writes the index text. Pure: files arrive in memory.",
+        "c8f9491a0526": {
+          "text": "`lib/library.mjs`: checks one page, setup or code page folder and writes the index text. Pure: files arrive in memory. A copy of Cortex's `pageLibraryCheck.m...",
           "line": 16,
           "specs": [
             "lib/library.mjs:1-7"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d",
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402",
               "range": {
                 "start": 1,
                 "end": 7,
-                "hash": "dbe814fd0ac3e17f5b49e8b43dc7831596119e62"
+                "hash": "c77a6cf07eb36c51fb5d73274fe30739469a3f4b"
               }
             }
           }
@@ -313,12 +334,12 @@
           "specs": [
             "scripts/tree.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/tree.mjs": {
               "path": "scripts/tree.mjs",
-              "blob": "1fe39c1d714299b9843682e3c38091382cf062d1",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "1fc3422b915962843f3f87a85bbac7e1f6e0de93",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -328,12 +349,12 @@
           "specs": [
             "scripts/check.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -343,27 +364,27 @@
           "specs": [
             "scripts/build-index.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/build-index.mjs": {
               "path": "scripts/build-index.mjs",
               "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
-        "68e81dc2ae9a": {
-          "text": "`scripts/check-validator.mjs`: says whether the copied validator still matches Cortex's.",
+        "dc89983fc62b": {
+          "text": "`scripts/check-validator.mjs`: says whether the copied checks still match Cortex's.",
           "line": 20,
           "specs": [
             "scripts/check-validator.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check-validator.mjs": {
               "path": "scripts/check-validator.mjs",
-              "blob": "1d9cfb1f5547e2ff22d5d3aa7c1bd55eedf6a6d0",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "73b0c9a32461b369e78556cabd99fee96a8e18ef",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -373,12 +394,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -388,12 +409,12 @@
           "specs": [
             "scripts/build-index.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/build-index.mjs": {
               "path": "scripts/build-index.mjs",
               "blob": "e2984fbcbbfb5e5fcf709c6cc62a3e57534cfc26",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -403,12 +424,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -419,17 +440,17 @@
             "lib/library.mjs",
             "lib/pageFile.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "lib/pageFile.mjs": {
               "path": "lib/pageFile.mjs",
-              "blob": "587120076ce11028460c1119e988e4d7cfdfb354",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "ffa6097c8a69f7e4f25bd03b07b1d6b2d390a9e1",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
             }
           }
         },
@@ -439,69 +460,69 @@
           "specs": [
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
-        "8bdf080af5e0": {
-          "text": "Pages live in `pages/<id>/` and starter setups in `setups/<id>/`.",
+        "6e90e9100abf": {
+          "text": "Pages live in `pages/<id>/`, starter setups in `setups/<id>/` and the cards of pages that run code in `code/<id>/`. No code is kept here.",
           "line": 33,
           "specs": [
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
-        "2a09bea3b295": {
-          "text": "`index.json` is `{ format, pages, setups }`. It is generated, sorted by id and holds no timestamp, so a stale one differs.",
+        "de39363350a6": {
+          "text": "`index.json` is `{ format, pages, setups }`, plus `code` while there is a code page, so a reader that knows only pages never takes one for a described page. ...",
           "line": 34,
           "specs": [
             "lib/library.mjs",
             "scripts/check.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
-        "b5d7571068bd": {
+        "ab506cdadfaf": {
           "text": "A page entry is `id`, `path`, `name`, `icon`, `summary`, `category`, `kind` (`described`), `author`, `version`, `change`, `access`, `hash`, `files`. A setup ...",
           "line": 35,
           "specs": [
             "lib/library.mjs",
             "test/samples/index.json"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "test/samples/index.json": {
               "path": "test/samples/index.json",
               "blob": "d8e6b92e26eb993fcba7c8489f691e65547aae17",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -512,17 +533,17 @@
             "lib/pageFile.mjs",
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/pageFile.mjs": {
               "path": "lib/pageFile.mjs",
-              "blob": "587120076ce11028460c1119e988e4d7cfdfb354",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "ffa6097c8a69f7e4f25bd03b07b1d6b2d390a9e1",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
             },
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -533,17 +554,17 @@
             "lib/library.mjs",
             ".gitattributes"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             ".gitattributes": {
               "path": ".gitattributes",
               "blob": "d0d6371de329ffb232ba2fb9b79732165a702be7",
-              "commit": "3948d76876f22d7077e0c84258027ff0375a0a85"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -554,17 +575,17 @@
             "scripts/check.mjs",
             "retired.json"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "retired.json": {
               "path": "retired.json",
               "blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -574,12 +595,12 @@
           "specs": [
             "test/library.test.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "test/library.test.mjs": {
               "path": "test/library.test.mjs",
-              "blob": "afb9fb72167a2ebe25efa0e515d50f2ec2c669a0",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "blob": "d9230c2a35009f499d75d25a644857577886bf32",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -589,12 +610,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -604,12 +625,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -619,12 +640,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -635,23 +656,23 @@
             ".github/workflows/checks.yml",
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             },
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         }
       },
-      "pinnedAt": "2026-12-29T14:52:55.709Z",
-      "head": "b55141072313a2b186032e67025fbd2c549a3cc9"
+      "pinnedAt": "2027-01-01T05:30:08.010Z",
+      "head": "0121fd1d9996bb30683b03ed69a80060448e6402"
     },
     "cortex-pages-prd": {
       "claims": {
@@ -662,17 +683,17 @@
             "lib/library.mjs",
             "README.md"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "README.md": {
               "path": "README.md",
-              "blob": "8e5a5f9597448be754c36289ebfc097893498ecc",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "blob": "de59efe49202992ac425eaf568b8563d21722693",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -682,12 +703,12 @@
           "specs": [
             "lib/library.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -698,17 +719,17 @@
             "lib/library.mjs",
             "index.json"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "index.json": {
               "path": "index.json",
-              "blob": "18cbe2c369be8da46be475776bb5fb36d9004e56",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "65219a9f726ac70b5dd72ef99dec7d8fc2f3b9b0",
+              "commit": "0a521913313a514edf09483e1b516c8ecd0124f3"
             }
           }
         },
@@ -719,17 +740,17 @@
             "lib/library.mjs",
             "scripts/check.mjs"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "lib/library.mjs": {
               "path": "lib/library.mjs",
-              "blob": "0b145b0369edbfa7292c5c71f8c297add7365cee",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             },
             "scripts/check.mjs": {
               "path": "scripts/check.mjs",
-              "blob": "a64082bda0e5418d0574683f06623d209f7cdd0f",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "blob": "04aac11d155147b6ae9e6f779bfba9daa5edbf24",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         },
@@ -739,12 +760,12 @@
           "specs": [
             ".github/workflows/checks.yml"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             ".github/workflows/checks.yml": {
               "path": ".github/workflows/checks.yml",
               "blob": "c6730f0550abb22105141187b0f49c953ebc9a0a",
-              "commit": "b55141072313a2b186032e67025fbd2c549a3cc9"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
             }
           }
         },
@@ -754,18 +775,180 @@
           "specs": [
             "test/samples/index.json"
           ],
-          "head": "b55141072313a2b186032e67025fbd2c549a3cc9",
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
           "files": {
             "test/samples/index.json": {
               "path": "test/samples/index.json",
               "blob": "d8e6b92e26eb993fcba7c8489f691e65547aae17",
-              "commit": "0585277c4706002a8f264577eafc2f9e5f8f833d"
+              "commit": "67a4083535a85538268b5a1e500b9789af7938e2"
+            }
+          }
+        },
+        "78d732cf3d51": {
+          "text": "**[shipped]** Eight daily pages: Notes, Journal, Habits, Reading list, Shopping list, Weather, Countdowns and Focus timer. Only Weather reaches outside, send...",
+          "line": 27,
+          "specs": [
+            "index.json",
+            "test/daily.test.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "index.json": {
+              "path": "index.json",
+              "blob": "65219a9f726ac70b5dd72ef99dec7d8fc2f3b9b0",
+              "commit": "0a521913313a514edf09483e1b516c8ecd0124f3"
+            },
+            "test/daily.test.mjs": {
+              "path": "test/daily.test.mjs",
+              "blob": "c3fa19f6d74ae0beaaa82cde4551f38d5d86886b",
+              "commit": "e18256cf1de43de3827ef25f39242a22738b1975"
+            }
+          }
+        },
+        "ab725fa07ce5": {
+          "text": "**[shipped]** Notes and Journal have search, Notes lists newest first, a new Journal entry is dated today, a new book starts on To read and Shopping list cle...",
+          "line": 28,
+          "specs": [
+            "pages/notes/page.json",
+            "pages/journal/page.json",
+            "pages/reading-list/page.json",
+            "pages/shopping-list/page.json",
+            "test/daily.test.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "pages/notes/page.json": {
+              "path": "pages/notes/page.json",
+              "blob": "e7895344c45c25890c27de2cd1de4af831578145",
+              "commit": "e18256cf1de43de3827ef25f39242a22738b1975"
+            },
+            "pages/journal/page.json": {
+              "path": "pages/journal/page.json",
+              "blob": "7750e7e15b8385f2ab8bac13b72a33cb19d8de98",
+              "commit": "e18256cf1de43de3827ef25f39242a22738b1975"
+            },
+            "pages/reading-list/page.json": {
+              "path": "pages/reading-list/page.json",
+              "blob": "49b04b7f6da0b18b28eccff69bb26878d1400d9d",
+              "commit": "e18256cf1de43de3827ef25f39242a22738b1975"
+            },
+            "pages/shopping-list/page.json": {
+              "path": "pages/shopping-list/page.json",
+              "blob": "ecd56734f239d309380df467a7950deecde86ffb",
+              "commit": "e18256cf1de43de3827ef25f39242a22738b1975"
+            },
+            "test/daily.test.mjs": {
+              "path": "test/daily.test.mjs",
+              "blob": "c3fa19f6d74ae0beaaa82cde4551f38d5d86886b",
+              "commit": "e18256cf1de43de3827ef25f39242a22738b1975"
+            }
+          }
+        },
+        "13b781e9d00f": {
+          "text": "**[shipped]** Six pick-a-source pages: Money, Health, Meals, Smart home, 3D printers and Watchlist. Each asks for a kind of data, works on the person's own e...",
+          "line": 29,
+          "specs": [
+            "index.json",
+            "test/sources.test.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "index.json": {
+              "path": "index.json",
+              "blob": "65219a9f726ac70b5dd72ef99dec7d8fc2f3b9b0",
+              "commit": "0a521913313a514edf09483e1b516c8ecd0124f3"
+            },
+            "test/sources.test.mjs": {
+              "path": "test/sources.test.mjs",
+              "blob": "18f1333e376d24cda768d830226bc022205c232d",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
+            }
+          }
+        },
+        "00c822a64468": {
+          "text": "**[shipped]** Money's Bills lists upcoming bills, soonest first, and Meals leads with this week's meals. Bills and balances are found by the category word, H...",
+          "line": 30,
+          "specs": [
+            "pages/money/page.json",
+            "pages/meals/page.json",
+            "pages/health/page.json",
+            "pages/watchlist/page.json",
+            "test/sources.test.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "pages/money/page.json": {
+              "path": "pages/money/page.json",
+              "blob": "29678ca6a1266e68f5bfe79930c9333aaf54fb21",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
+            },
+            "pages/meals/page.json": {
+              "path": "pages/meals/page.json",
+              "blob": "5e83235ec339b7254627cec88734bf6e760e51f8",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
+            },
+            "pages/health/page.json": {
+              "path": "pages/health/page.json",
+              "blob": "8c63dcbc3fdacbd8aa6cdaef7c3550b2387c2114",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
+            },
+            "pages/watchlist/page.json": {
+              "path": "pages/watchlist/page.json",
+              "blob": "d98d070c3a2e8db4a344427ecb70ea0c682b60a5",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
+            },
+            "test/sources.test.mjs": {
+              "path": "test/sources.test.mjs",
+              "blob": "18f1333e376d24cda768d830226bc022205c232d",
+              "commit": "669ec90e401a8ebd3e8df3c92612fa96ad6c7dee"
+            }
+          }
+        },
+        "70dd18060d6a": {
+          "text": "**[shipped]** Six Cortex pages: Costs, Usage and limits, Uptime, Bugs, Jobs and Backups. Each reads one named Cortex query, changes nothing and contacts noth...",
+          "line": 31,
+          "specs": [
+            "index.json",
+            "test/cortex.test.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "index.json": {
+              "path": "index.json",
+              "blob": "65219a9f726ac70b5dd72ef99dec7d8fc2f3b9b0",
+              "commit": "0a521913313a514edf09483e1b516c8ecd0124f3"
+            },
+            "test/cortex.test.mjs": {
+              "path": "test/cortex.test.mjs",
+              "blob": "0848662e1c947b9fbce10ff99c9f43044fcacbb2",
+              "commit": "0a521913313a514edf09483e1b516c8ecd0124f3"
+            }
+          }
+        },
+        "e3514407c8dd": {
+          "text": "**[shipped]** A page that runs code can be listed by a card naming its public repository and one commit, for a Cortex to install through its own trust step. ...",
+          "line": 32,
+          "specs": [
+            "lib/library.mjs",
+            "test/library.test.mjs"
+          ],
+          "head": "0121fd1d9996bb30683b03ed69a80060448e6402",
+          "files": {
+            "lib/library.mjs": {
+              "path": "lib/library.mjs",
+              "blob": "3a114d76b5d5d6b1d93e3bcd3e7c5f31a9495a04",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
+            },
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "d9230c2a35009f499d75d25a644857577886bf32",
+              "commit": "0121fd1d9996bb30683b03ed69a80060448e6402"
             }
           }
         }
       },
-      "pinnedAt": "2026-12-29T14:52:55.724Z",
-      "head": "b55141072313a2b186032e67025fbd2c549a3cc9"
+      "pinnedAt": "2027-01-01T05:30:08.015Z",
+      "head": "0121fd1d9996bb30683b03ed69a80060448e6402"
     }
   }
 }
