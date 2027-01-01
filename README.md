@@ -88,17 +88,18 @@ It runs with full access to the Cortex that adds it, so whoever adds it is asked
 
 - A host the page does not declare, or a value that would leave the machine some other way.
 - An id that changed or vanished, or a folder that changed without a higher version.
-- A code page whose source is not a public GitHub address and a full commit.
+- A code page whose source is not written as a GitHub repository address and a full commit.
+- A code page and a described page with the same id, even when one of them has been withdrawn.
 - Files a folder does not hold, links, anything over its size limit.
 - Likely secrets and card numbers, email addresses (use `@example.com`), home paths, private network addresses, invisible characters.
 - A stale `index.json`.
 
-The checks catch the obvious. They do not replace reading your own files, and looking at your own previews, before you send them. They never open a code page's repository, so they say nothing about its code.
+The checks catch the obvious. They do not replace reading your own files, and looking at your own previews, before you send them. They never open a code page's repository, so they say nothing about its code, or whether the repository is public and holds that commit.
 
 ## For maintainers
 
 - Read every page before merging and look at both previews: a picture cannot be scanned for secrets.
-- Read a code page's repository at the commit it names before merging, and for an update what changed since the last one. Merging offers that code to everyone.
+- Read a code page's repository at the commit it names before merging, check that the commit is on its default branch (GitHub shows a fork's commits under the same address), and for an update what changed since the last one. Merging offers that code to everyone.
 - A fork's pull request is checked by main's workflow and main's code, so it cannot edit its own check. A green tick still says nothing about code: review any change outside `pages/`, `setups/`, `code/` and `index.json` as code.
 - In the repo's Actions settings, require approval for all outside contributors: a fork can still add a workflow of its own.
 - To withdraw a page, delete its folder and add `"pages/<id>"` (or `"setups/<id>"`, `"code/<id>"`) to `retired.json`. The id cannot be used again.

@@ -50,9 +50,12 @@ export function readLibrary(root) {
   return { folders, errors };
 }
 
-/** Every file in a checkout but git's own, as path to content, for telling two checkouts apart. */
+/** Every file and empty folder in a checkout but git's own, as path to content, for telling two checkouts apart. */
 export function snapshot(root, prefix = '', out = new Map()) {
-  for (const name of readdirSync(join(root, prefix))) {
+  const names = readdirSync(join(root, prefix));
+  // A submodule is checked out as an empty folder, with no file to notice it by.
+  if (prefix && !names.length) out.set(prefix.slice(0, -1), 'empty');
+  for (const name of names) {
     if (name === '.git') continue;
     const path = `${prefix}${name}`;
     const full = join(root, path);

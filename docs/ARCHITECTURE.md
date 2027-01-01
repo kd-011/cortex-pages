@@ -31,6 +31,7 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 ## Storage
 
 - Pages live in `pages/<id>/`, starter setups in `setups/<id>/` and the cards of pages that run code in `code/<id>/`. No code is kept here. <!-- src: lib/library.mjs -->
+- A described page and a code page never share an id, withdrawn ones included: Cortex hides a code page whose id a described page has. <!-- src: scripts/check.mjs -->
 - `index.json` is `{ format, pages, setups }`, plus `code` while there is a code page, so a reader that knows only pages never takes one for a described page. It is generated, sorted by id and holds no timestamp, so a stale one differs. <!-- src: lib/library.mjs, scripts/check.mjs -->
 - A page entry is `id`, `path`, `name`, `icon`, `summary`, `category`, `kind` (`described`), `author`, `version`, `change`, `access`, `hash`, `files`. A setup entry has `pages` in place of the page-only keys. A code page entry has `kind` `code`, with `repo` and `commit` in place of `access`. <!-- src: lib/library.mjs, test/samples/index.json -->
 - `access` is `reads`, `hosts`, `sends` and `actions`, derived from the page file, not claimed by its author. <!-- src: lib/pageFile.mjs, lib/library.mjs -->

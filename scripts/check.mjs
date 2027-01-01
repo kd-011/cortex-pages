@@ -48,6 +48,12 @@ for (const folder of library.folders) {
 const pages = new Set(library.folders.filter((f) => f.kind === 'pages').map((f) => f.id));
 for (const setup of entries.filter((e) => e.path.startsWith('setups/')))
   if (!setup.pages.every((id) => pages.has(id))) problems.push(`${setup.path}: names a page the library does not have`); // prettier-ignore
+// One id means one page for good: Cortex hides a code page whose id a described page has.
+const used = new Set([...library.folders.map((f) => f.path), ...retired]);
+for (const { kind, id, path } of library.folders) {
+  if (kind === 'code' && used.has(`pages/${id}`)) problems.push(`${path}: a described page has or had this id`); // prettier-ignore
+  if (kind === 'pages' && used.has(`code/${id}`)) problems.push(`${path}: a code page has or had this id`); // prettier-ignore
+}
 // An index can only be built from folders that all pass.
 if (entries.length === library.folders.length && textOf(join(root, 'index.json')) !== indexText(entries))
   problems.push('index.json: stale, run `node scripts/build-index.mjs`');
